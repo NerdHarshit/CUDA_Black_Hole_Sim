@@ -1,0 +1,15 @@
+Determining if the include file pthread.h exists failed with the following output:
+Change Dir: C:/Users/HARSHIT/Desktop/Black Hole Simulator/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):nmake -f Makefile /nologo cmTC_2896b\fast && 	"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\bin\HostX64\x64\nmake.exe"  -f CMakeFiles\cmTC_2896b.dir\build.make /nologo -L                  CMakeFiles\cmTC_2896b.dir\build
+Building CXX object CMakeFiles/cmTC_2896b.dir/CheckIncludeFile.cxx.obj
+	"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E cmake_cl_compile_depends --dep-file=CMakeFiles\cmTC_2896b.dir\CheckIncludeFile.cxx.obj.d --working-dir="C:\Users\HARSHIT\Desktop\Black Hole Simulator\build\CMakeFiles\CMakeTmp" --filter-prefix="Note: including file: " -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @C:\Users\HARSHIT\AppData\Local\Temp\nm2BD6.tmp
+CheckIncludeFile.cxx
+C:\Users\HARSHIT\Desktop\Black Hole Simulator\build\CMakeFiles\CMakeTmp\CheckIncludeFile.cxx(1): fatal error C1083: Cannot open include file: 'pthread.h': No such file or directory
+NMAKE : fatal error U1077: '"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"' : return code '0x2'
+Stop.
+NMAKE : fatal error U1077: '"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\bin\HostX64\x64\nmake.exe"' : return code '0x2'
+Stop.
+
+
+

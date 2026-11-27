@@ -1,0 +1,355 @@
+BLACK HOLE SIMULATOR — DEVELOPMENT ENVIRONMENT SETUP YouTube video
+preparation notes Project title: “I Have a Black Hole in My Laptop
+Thanks to CUDA”
+
+============================================================ 1. GOAL
+============================================================
+
+Prepare a Windows C++ development environment for a project that will
+combine: - C++ for the main application - CUDA C++ for GPU computation -
+OpenGL for displaying the simulation - GLFW for window creation and
+input - GLAD for loading modern OpenGL functions - GLM for vector and
+matrix mathematics - CMake for building the project - vcpkg for managing
+C++ dependencies
+
+The CUDA environment was already installed and working before this setup
+began.
+
+============================================================ 2. EXISTING
+DEVELOPMENT ENVIRONMENT
+============================================================
+
+Commands were run from the x64 Native Tools Command Prompt for Visual
+Studio 2019.
+
+Detected versions:
+
+-   Visual Studio Build Tools: 2019
+-   MSVC compiler: 19.29.30159 (x64)
+-   CMake: 3.20.21032501-MSVC_2
+-   CUDA Toolkit: 13.2, V13.2.78
+-   NVIDIA driver: 592.82
+-   NVIDIA-SMI reported CUDA version: 13.1
+-   GPU: NVIDIA GeForce RTX 4050 Laptop GPU
+
+The CUDA Toolkit version and the CUDA version displayed by NVIDIA-SMI
+are not necessarily identical: nvcc reports the installed toolkit, while
+NVIDIA-SMI reports the CUDA version supported by the installed driver.
+
+A Visual Studio 2026 Build Tools installer was encountered during the
+setup. We chose not to upgrade the compiler at this stage and retained
+the existing Visual Studio 2019 / MSVC environment. No CUDA reinstall
+was performed.
+
+============================================================ 3.
+INSTALLING VCPKG
+============================================================
+
+vcpkg was kept separate from the project folder so it can be reused by
+other projects.
+
+Actual vcpkg location: C:
+
+The repository was cloned from: https://github.com/microsoft/vcpkg
+
+Commands used (from the parent directory where the vcpkg folder was
+created):
+
+    git clone https://github.com/microsoft/vcpkg.git
+
+Then:
+
+    cd vcpkg
+    bootstrap-vcpkg.bat
+    vcpkg version
+
+The bootstrap script created vcpkg.exe.
+
+The VCPKG_ROOT environment variable was configured as:
+
+    setx VCPKG_ROOT "C:\VCPKG\vcpkg"
+
+A new terminal should be opened after using setx because it does not
+update the environment of the already-open terminal.
+
+============================================================ 4. PROJECT
+LOCATION AND STRUCTURE
+============================================================
+
+The project was kept on the Desktop, as preferred, rather than inside
+the vcpkg directory.
+
+Actual project folder:
+
+    C:\Users\HARSHIT\Desktop\Black Hole Simulator
+
+The project and package manager are independent:
+
+    C:\VCPKG\vcpkg\                 (package manager)
+    C:\Users\HARSHIT\Desktop\
+        Black Hole Simulator\      (project)
+
+This arrangement is valid. CMake connects the project to vcpkg through
+the vcpkg toolchain file.
+
+============================================================ 5.
+DEPENDENCIES AND THE VCPKG MANIFEST
+============================================================
+
+The project uses manifest mode. A file named vcpkg.json was created in
+the project root.
+
+Final manifest:
+
+    {
+        "name": "black-hole-simulator",
+        "version-string": "1.0.0",
+        "dependencies": [
+            "glfw3",
+            "glm",
+            {
+                "name": "glad",
+                "features": [
+                    "gl-api-33"
+                ]
+            }
+        ]
+    }
+
+Purpose of each dependency:
+
+-   glfw3: creates the application window, handles input and creates the
+    OpenGL context.
+-   glm: provides vector and matrix mathematics.
+-   glad: loads modern OpenGL functions. The gl-api-33 feature requests
+    the OpenGL 3.3 API.
+
+ISSUE 1 — Incorrect GLAD feature syntax
+
+The first manifest used:
+
+    "glad[gl-api-33]"
+
+vcpkg rejected this because the manifest parser interpreted the whole
+string as a package name. Package names cannot contain the
+square-bracket feature syntax.
+
+RESOLUTION:
+
+In manifest mode, specify a package feature using an object with a
+“name” field and a “features” array:
+
+    {
+        "name": "glad",
+        "features": ["gl-api-33"]
+    }
+
+After correcting and saving vcpkg.json, the installation command was run
+from the project directory:
+
+    C:\VCPKG\vcpkg\vcpkg.exe install
+
+The dependencies installed successfully.
+
+Installed packages included:
+
+-   glad:x64-windows — 0.1.36
+-   glad[gl-api-33]:x64-windows
+-   glfw3:x64-windows — 3.5.1
+-   glm:x64-windows — 1.0.3
+-   opengl-registry:x64-windows
+-   egl-registry:x64-windows
+-   vcpkg-cmake and vcpkg-cmake-config
+
+Installation was verified with:
+
+    C:\VCPKG\vcpkg\vcpkg.exe list
+
+============================================================ 6. CMAKE
+CONFIGURATION
+============================================================
+
+The project was configured to use CMake and the vcpkg toolchain.
+
+The CMakeLists.txt contained:
+
+    cmake_minimum_required(VERSION 3.20)
+
+    project(BlackHoleSimulator LANGUAGES CXX)
+
+    set(CMAKE_CXX_STANDARD 17)
+    set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+    find_package(OpenGL REQUIRED)
+    find_package(glfw3 CONFIG REQUIRED)
+    find_package(glm CONFIG REQUIRED)
+    find_package(glad CONFIG REQUIRED)
+
+    add_executable(BlackHoleSimulator
+        src/main.cpp
+    )
+
+    target_link_libraries(BlackHoleSimulator PRIVATE
+        glfw
+        glm::glm
+        glad::glad
+        OpenGL::GL
+    )
+
+The source folder was created and main.cpp was added:
+
+    Black Hole Simulator/
+        vcpkg.json
+        CMakeLists.txt
+        src/
+            main.cpp
+
+CMake configuration command (run from the project root):
+
+    cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=C:/VCPKG/vcpkg/scripts/buildsystems/vcpkg.cmake
+
+A basic Hello World C++ program was added to main.cpp. The project then
+built successfully.
+
+Build command:
+
+    cmake --build build --config Release
+
+ISSUE 2 — Executable was not inside a Release subfolder
+
+The expected path was initially assumed to be:
+
+    build\Release\BlackHoleSimulator.exe
+
+However, the actual executable was:
+
+    build\BlackHoleSimulator.exe
+
+RESOLUTION:
+
+This is normal when CMake uses a single-configuration generator. Unlike
+multi-configuration generators, it does not create separate Debug and
+Release output directories. The executable was run from the actual
+location:
+
+    build\BlackHoleSimulator.exe
+
+============================================================ 7. FIRST
+OPENGL WINDOW
+============================================================
+
+The Hello World program was replaced with a basic GLFW + GLAD OpenGL
+application.
+
+The application: - Initialized GLFW. - Requested an OpenGL 3.3 Core
+Profile context. - Created a 1280 x 720 window. - Made the OpenGL
+context current. - Initialized GLAD. - Printed the OpenGL renderer and
+version. - Set the viewport. - Cleared the screen to a dark blue colour
+every frame. - Swapped buffers and polled window events. - Closed when
+ESC was pressed.
+
+The first run displayed the expected blue window, confirming that GLFW,
+GLAD and OpenGL were working.
+
+============================================================ 8. ISSUE 3
+— OPENGL INITIALLY USED INTEL INTEGRATED GRAPHICS
+============================================================
+
+The first OpenGL run printed:
+
+    Renderer: Intel(R) UHD Graphics
+    OpenGL Version: 3.3.0 - Build 31.0.101.5186
+
+The application was therefore using the laptop’s integrated Intel GPU
+rather than the NVIDIA RTX 4050.
+
+This was not an OpenGL initialization failure. The laptop uses hybrid
+graphics, and Windows had selected the integrated GPU for the
+application.
+
+RESOLUTION:
+
+1.  Open Windows Settings.
+2.  Go to System > Display > Graphics.
+3.  Browse for the built executable: Black Hole Simulator.exe
+4.  Add the executable to the graphics app list.
+5.  Open Options for that application.
+6.  Select High performance — NVIDIA GeForce RTX 4050 Laptop GPU.
+7.  Save, close the application, and launch it again.
+
+After this change, OpenGL reported:
+
+    Renderer: NVIDIA GeForce RTX 4050 Laptop GPU/PCIe/SSE2
+    OpenGL Version: 3.3.0 NVIDIA 610.91
+
+This confirmed that the OpenGL context was running on the NVIDIA GPU.
+
+This GPU selection is important for the planned CUDA-OpenGL
+interoperability work: we want CUDA and OpenGL to operate on a
+compatible NVIDIA GPU.
+
+============================================================ 9. FINAL
+VERIFIED STATUS
+============================================================
+
+Completed:
+
+[YES] Existing CUDA installation retained [YES] Existing MSVC 2019
+toolchain retained [YES] vcpkg cloned and bootstrapped [YES] VCPKG_ROOT
+configured [YES] GLFW installed [YES] GLM installed [YES] GLAD installed
+with OpenGL 3.3 API feature [YES] CMake project configured with the
+vcpkg toolchain [YES] Basic C++ project built successfully [YES] GLFW
+window created [YES] OpenGL 3.3 context initialized [YES] GLAD
+initialized [YES] Dark blue 1280 x 720 window displayed [YES] ESC key
+closes the application [YES] OpenGL confirmed to use NVIDIA GeForce RTX
+4050
+
+Final verified renderer:
+
+    NVIDIA GeForce RTX 4050 Laptop GPU/PCIe/SSE2
+
+Final verified OpenGL version:
+
+    3.3.0 NVIDIA 610.91
+
+============================================================ 10. WHAT IS
+NEXT? ============================================================
+
+Environment setup is complete. The next stage is a focused OpenGL crash
+course, covering only what is needed for the black hole simulator:
+
+1.  Graphics pipeline
+2.  Vertex data, primitives and vertex processing
+3.  Vertex and fragment shaders (GLSL)
+4.  Buffers, textures and framebuffers
+5.  Rendering loop and camera/input basics
+6.  CUDA-OpenGL interoperability
+
+After the OpenGL fundamentals, the project will move to CUDA-OpenGL
+resource sharing and eventually the black hole rendering kernels.
+
+============================================================ VIDEO
+STORYTELLING NOTES
+============================================================
+
+Useful installation/debugging moments to show in the video:
+
+-   Checking the existing compiler, CMake and CUDA versions.
+-   Deciding to retain the existing VS2019/MSVC setup instead of
+    installing another toolchain.
+-   Cloning and bootstrapping vcpkg.
+-   The first GLAD manifest syntax error and the corrected
+    feature-object syntax.
+-   Installing GLFW, GLM and GLAD.
+-   Configuring the project with CMake and the vcpkg toolchain.
+-   The first successful C++ build.
+-   The first blue OpenGL window.
+-   Discovering that OpenGL initially selected Intel UHD Graphics.
+-   Changing the Windows graphics preference to High performance.
+-   The final terminal output showing the NVIDIA RTX 4050 as the OpenGL
+    renderer.
+
+The most useful narrative point: the first OpenGL window worked, but it
+was initially running on the integrated GPU. Selecting the RTX 4050 in
+Windows Graphics Settings resolved that and established the intended GPU
+for the later CUDA-OpenGL work.
