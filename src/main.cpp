@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -6,283 +7,133 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
-// this function reads the shader .glsl files from their paths and returns their contents as a string
-#include <filesystem>
+// --------------------------------------------------
+// Shader loader
+// --------------------------------------------------
 
-std::string loadShader(const char* path)
+std::string loadShader(const std::string &path)
 {
-    std::filesystem::path shaderPath =
-        std::filesystem::current_path() / path;
-
-    std::ifstream file(shaderPath);
+    std::ifstream file(path);
 
     if (!file.is_open())
     {
-        std::cerr << "Cannot open shader: "
-                  << shaderPath << std::endl;
-
+        std::cerr << "Failed to open: " << path << "\n";
         return "";
     }
 
     std::stringstream buffer;
     buffer << file.rdbuf();
 
-    std::cout << "Loaded shader: "
-              << shaderPath << std::endl;
-
     return buffer.str();
 }
 
-unsigned int compileShader(unsigned int type, const char *source)
+// --------------------------------------------------
+// Shader compilation
+// --------------------------------------------------
+
+GLuint compileShader(GLenum type, const std::string &source)
 {
+    GLuint shader = glCreateShader(type);
 
-    unsigned int shader = glCreateShader(type);
+    const char *src = source.c_str();
 
-    glShaderSource(shader, 1, &source, nullptr);
+    glShaderSource(shader, 1, &src, nullptr);
     glCompileShader(shader);
 
-    int success;
+    GLint success;
+
     glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
 
     if (!success)
     {
-        char infolog[512];
-        glGetShaderInfoLog(shader, 512, nullptr, infolog);
+        char log[512];
 
-        std::cerr << "shader compilation error :\n"
-                  << infolog << std::endl;
-    }
-    else
-    {
-        std::cout << "shader compilation successfull" << std::endl;
-    }
-
-    return shader;
-}
-
-int main()
-{
-
-    if (!glfwInit())
-    {
-        std::cout << "glfw init failed!" << std::endl;
-        return -1;
-    }
-
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
-    GLFWwindow *window = glfwCreateWindow(
-        1280, 720, "opengl triangle redering", nullptr, nullptr);
-
-    if (!window)
-    {
-        std::cout << "window creation failed" << std::endl;
-        glfwTerminate();
-        return -1;
-    }
-
-    glfwMakeContextCurrent(window);
-    if(!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
-    {
-        std::cout<<"failed to initialize GLAD"<<std::endl;
-        glfwTerminate();
-        return -1;
-    }
-
-    glViewport(0,0,1280,720);
-
-    // vertex data
-    /*float vertices[] = {
-        -0.5f, -0.5f,
-        0.5f, -0.5f,
-        0.0f, 0.5f};*/
-    
-     float vertices[] = { //inverted triangle 
-        -0.5f, 0.5f,
-        0.5f, 0.5f,
-        0.0f, -0.5f};
-
-    // create VAO and VBO
-
-    unsigned int VAO, VBO;
-
-    glGenVertexArrays(1, &VAO);
-    glGenBuffers(1, &VBO);
-
-    glBindVertexArray(VAO);
-
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
-
-    glBufferData(
-        GL_ARRAY_BUFFER,
-        sizeof(vertices),
-        vertices,
-        GL_STATIC_DRAW);
-
-    // config vertex attributes
-    glVertexAttribPointer(
-        0,
-        2,
-        GL_FLOAT,
-        GL_FALSE,
-        2 * sizeof(float),
-        (void *)0);
-
-    glEnableVertexAttribArray(0);
-
-    // load the shaders
-    std::string vertexSource = loadShader("shaders/vertex.glsl");
-    std::string fragmentSource = loadShader("shaders/fragment.glsl");
-
-    if (vertexSource.empty() || fragmentSource.empty())
-    {
-        std::cerr << "ERROR: Shader source is empty!" << std::endl;
-        return -1;
-    }
-
-    unsigned int vertexShader = compileShader(
-        GL_VERTEX_SHADER,
-        vertexSource.c_str());
-
-    unsigned int fragmentShader = compileShader(
-        GL_FRAGMENT_SHADER,
-        fragmentSource.c_str());
-
-    if (vertexShader == 0 || fragmentShader == 0)
-    {
-        std::cerr << "ERROR: Shader compilation failed!" << std::endl;
-        return -1;
-    }
-
-    // link shaders into the program
-
-    unsigned int shaderProgram = glCreateProgram();
-
-    glAttachShader(shaderProgram, vertexShader);
-    glAttachShader(shaderProgram, fragmentShader);
-
-    glLinkProgram(shaderProgram);
-
-    int success;
-
-    glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
-
-    if (!success)
-    {
-        char infoLog[512];
-
-        glGetProgramInfoLog(
-            shaderProgram,
-            512,
-            nullptr,
-            infoLog);
-
-        std::cerr << "SHADER LINKING FAILED:\n"
-                  << infoLog << std::endl;
-    }
-    else
-    {
-        std::cout << "Shader program linked successfully!"
-                  << std::endl;
-    }
-
-    glDeleteShader(vertexShader);
-    glDeleteShader(fragmentShader);
-
-    // rendering loop
-
-    while (!glfwWindowShouldClose(window))
-    {
-        if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
-        {
-            glfwSetWindowShouldClose(window, true);
-        }
-
-        glClearColor(0.02f, 0.02f, 0.08f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
-
-        glUseProgram(shaderProgram);
-
-        glBindVertexArray(VAO);
-
-        glDrawArrays(GL_TRIANGLES, 0, 3);
-
-        glfwSwapBuffers(window);
-        glfwPollEvents();
-    }
-
-    // cleanup
-    glDeleteProgram(shaderProgram);
-
-    glDeleteVertexArrays(1, &VAO);
-    glDeleteBuffers(1, &VBO);
-
-    glfwDestroyWindow(window);
-    glfwTerminate();
-
-    return 0;
-}
-    /*
-
-#include <iostream>
-
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
-
-
-const char* vertexShaderSource = R"(
-#version 330 core
-
-layout(location = 0) in vec2 aPos;
-
-void main()
-{
-    gl_Position = vec4(aPos, 0.0, 1.0);
-}
-)";
-
-
-const char* fragmentShaderSource = R"(
-#version 330 core
-
-out vec4 FragColor;
-
-void main()
-{
-    FragColor = vec4(0.1, 0.7, 1.0, 1.0);
-}
-)";
-
-
-unsigned int compileShader(unsigned int type, const char* source)
-{
-    unsigned int shader = glCreateShader(type);
-
-    glShaderSource(shader, 1, &source, nullptr);
-    glCompileShader(shader);
-
-    int success;
-    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-
-    if (!success)
-    {
-        char infoLog[512];
-        glGetShaderInfoLog(shader, 512, nullptr, infoLog);
+        glGetShaderInfoLog(shader, 512, nullptr, log);
 
         std::cerr << "Shader error:\n"
-                  << infoLog << std::endl;
+                  << log << "\n";
 
+        glDeleteShader(shader);
         return 0;
     }
 
     return shader;
 }
 
+// --------------------------------------------------
+// Shader program creation
+// --------------------------------------------------
+
+GLuint createShaderProgram(
+    const std::string &vertexPath,
+    const std::string &fragmentPath)
+{
+    std::string vertexSource = loadShader(vertexPath);
+    std::string fragmentSource = loadShader(fragmentPath);
+
+    if (vertexSource.empty() || fragmentSource.empty())
+        return 0;
+
+    GLuint vertexShader =
+        compileShader(GL_VERTEX_SHADER, vertexSource);
+
+    GLuint fragmentShader =
+        compileShader(GL_FRAGMENT_SHADER, fragmentSource);
+
+    if (!vertexShader || !fragmentShader)
+    {
+        if (vertexShader)
+            glDeleteShader(vertexShader);
+        if (fragmentShader)
+            glDeleteShader(fragmentShader);
+
+        return 0;
+    }
+
+    GLuint program = glCreateProgram();
+
+    glAttachShader(program, vertexShader);
+    glAttachShader(program, fragmentShader);
+
+    glLinkProgram(program);
+
+    GLint success;
+
+    glGetProgramiv(program, GL_LINK_STATUS, &success);
+
+    if (!success)
+    {
+        char log[512];
+
+        glGetProgramInfoLog(program, 512, nullptr, log);
+
+        std::cerr << "Linking error:\n"
+                  << log << "\n";
+
+        glDeleteProgram(program);
+        program = 0;
+    }
+
+    glDetachShader(program, vertexShader);
+    glDetachShader(program, fragmentShader);
+
+    glDeleteShader(vertexShader);
+    glDeleteShader(fragmentShader);
+
+    return program;
+}
+
+// --------------------------------------------------
+// Main
+// --------------------------------------------------
 
 int main()
 {
+    const int WIDTH = 1280;
+    const int HEIGHT = 720;
+
+    // GLFW initialization
+
     if (!glfwInit())
         return -1;
 
@@ -290,9 +141,10 @@ int main()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    GLFWwindow* window = glfwCreateWindow(
-        1280, 720, "Black Hole Simulator", nullptr, nullptr
-    );
+    GLFWwindow *window = glfwCreateWindow(
+        WIDTH, HEIGHT,
+        "Framebuffer Experiment",
+        nullptr, nullptr);
 
     if (!window)
     {
@@ -308,21 +160,50 @@ int main()
         return -1;
     }
 
-    std::cout << "Renderer: " << glGetString(GL_RENDERER) << "\n";
+    std::cout << "Renderer: "
+              << glGetString(GL_RENDERER) << "\n";
 
+    glViewport(0, 0, WIDTH, HEIGHT);
 
-    // VERTEX DATA
+    // --------------------------------------------------
+    // Create shader programs
+    // --------------------------------------------------
 
-    float vertices[] = {
-        -0.5f, -0.5f,
-         0.5f, -0.5f,
-         0.0f,  0.5f
-    };
+    GLuint screenShader = createShaderProgram(
+        "shaders/vertex.glsl",
+        "shaders/fragment.glsl");
 
+    GLuint proceduralShader = createShaderProgram(
+        "shaders/vertex.glsl",
+        "shaders/procedural.glsl");
 
-    // VAO AND VBO
+    GLuint blurShader = createShaderProgram(
+        "shaders/vertex.glsl",
+        "shaders/blur.glsl");
 
-    unsigned int VAO, VBO;
+    if (!screenShader || !proceduralShader || !blurShader)
+    {
+        glfwTerminate();
+        return -1;
+    }
+
+    // --------------------------------------------------
+    // Fullscreen rectangle
+    // --------------------------------------------------
+
+    float vertices[] =
+        {
+            // Position              // UV
+
+            -1.0f, 1.0f, 0.0f, 0.0f, 1.0f,
+            -1.0f, -1.0f, 0.0f, 0.0f, 0.0f,
+            1.0f, -1.0f, 0.0f, 1.0f, 0.0f,
+
+            -1.0f, 1.0f, 0.0f, 0.0f, 1.0f,
+            1.0f, -1.0f, 0.0f, 1.0f, 0.0f,
+            1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
+
+    GLuint VAO, VBO;
 
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
@@ -335,90 +216,262 @@ int main()
         GL_ARRAY_BUFFER,
         sizeof(vertices),
         vertices,
-        GL_STATIC_DRAW
-    );
+        GL_STATIC_DRAW);
 
     glVertexAttribPointer(
-        0, 2, GL_FLOAT, GL_FALSE,
-        2 * sizeof(float), (void*)0
-    );
+        0, 3, GL_FLOAT, GL_FALSE,
+        5 * sizeof(float), (void *)0);
 
     glEnableVertexAttribArray(0);
 
+    glVertexAttribPointer(
+        1, 2, GL_FLOAT, GL_FALSE,
+        5 * sizeof(float),
+        (void *)(3 * sizeof(float)));
 
-    // SHADERS
+    glEnableVertexAttribArray(1);
 
-    unsigned int vertexShader =
-        compileShader(GL_VERTEX_SHADER, vertexShaderSource);
+    // --------------------------------------------------
+    // Create framebuffer texture
+    // --------------------------------------------------
 
-    unsigned int fragmentShader =
-        compileShader(GL_FRAGMENT_SHADER, fragmentShaderSource);
+    GLuint framebufferTexture;
 
-    if (!vertexShader || !fragmentShader)
-        return -1;
+    glGenTextures(1, &framebufferTexture);
 
+    glBindTexture(GL_TEXTURE_2D, framebufferTexture);
 
-    // SHADER PROGRAM
+    glTexImage2D(
+        GL_TEXTURE_2D,
+        0,
+        GL_RGBA8,
+        WIDTH,
+        HEIGHT,
+        0,
+        GL_RGBA,
+        GL_UNSIGNED_BYTE,
+        nullptr);
 
-    unsigned int shaderProgram = glCreateProgram();
+    glTexParameteri(
+        GL_TEXTURE_2D,
+        GL_TEXTURE_MIN_FILTER,
+        GL_LINEAR);
 
-    glAttachShader(shaderProgram, vertexShader);
-    glAttachShader(shaderProgram, fragmentShader);
+    glTexParameteri(
+        GL_TEXTURE_2D,
+        GL_TEXTURE_MAG_FILTER,
+        GL_LINEAR);
 
-    glLinkProgram(shaderProgram);
+    glTexParameteri(
+        GL_TEXTURE_2D,
+        GL_TEXTURE_WRAP_S,
+        GL_CLAMP_TO_EDGE);
 
-    int success;
-    glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
+    glTexParameteri(
+        GL_TEXTURE_2D,
+        GL_TEXTURE_WRAP_T,
+        GL_CLAMP_TO_EDGE);
 
-    if (!success)
+    // --------------------------------------------------
+    // Create framebuffer object
+    // --------------------------------------------------
+
+    GLuint FBO;
+
+    glGenFramebuffers(1, &FBO);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, FBO);
+
+    glFramebufferTexture2D(
+        GL_FRAMEBUFFER,
+        GL_COLOR_ATTACHMENT0,
+        GL_TEXTURE_2D,
+        framebufferTexture,
+        0);
+
+    // Check framebuffer completeness
+
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
     {
-        char infoLog[512];
-
-        glGetProgramInfoLog(
-            shaderProgram, 512, nullptr, infoLog
-        );
-
-        std::cerr << "Linking error:\n"
-                  << infoLog << std::endl;
-
+        std::cerr << "Framebuffer is incomplete!\n";
         return -1;
     }
 
-    std::cout << "Shaders compiled and linked successfully!\n";
+    std::cout << "Framebuffer created successfully!\n";
 
-    glDeleteShader(vertexShader);
-    glDeleteShader(fragmentShader);
+    // Return to default framebuffer
 
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
-    // RENDER LOOP
+    // make the second framebuffer object!
+    //  --------------------------------------------------
+    // Create second framebuffer and texture
+    // --------------------------------------------------
+
+    GLuint FBO2;
+    GLuint framebufferTexture2;
+
+    glGenFramebuffers(1, &FBO2);
+    glGenTextures(1, &framebufferTexture2);
+
+    glBindTexture(GL_TEXTURE_2D, framebufferTexture2);
+
+    glTexImage2D(
+        GL_TEXTURE_2D,
+        0,
+        GL_RGBA8,
+        WIDTH,
+        HEIGHT,
+        0,
+        GL_RGBA,
+        GL_UNSIGNED_BYTE,
+        nullptr);
+
+    glTexParameteri(
+        GL_TEXTURE_2D,
+        GL_TEXTURE_MIN_FILTER,
+        GL_LINEAR);
+
+    glTexParameteri(
+        GL_TEXTURE_2D,
+        GL_TEXTURE_MAG_FILTER,
+        GL_LINEAR);
+
+    glTexParameteri(
+        GL_TEXTURE_2D,
+        GL_TEXTURE_WRAP_S,
+        GL_CLAMP_TO_EDGE);
+
+    glTexParameteri(
+        GL_TEXTURE_2D,
+        GL_TEXTURE_WRAP_T,
+        GL_CLAMP_TO_EDGE);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, FBO2);
+
+    glFramebufferTexture2D(
+        GL_FRAMEBUFFER,
+        GL_COLOR_ATTACHMENT0,
+        GL_TEXTURE_2D,
+        framebufferTexture2,
+        0);
+
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+    {
+        std::cerr << "Second framebuffer is incomplete!\n";
+    }
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+    // --------------------------------------------------
+    // Render loop
+    // --------------------------------------------------
+
+    // --------------------------------------------------
+    // Render loop
+    // --------------------------------------------------
 
     while (!glfwWindowShouldClose(window))
     {
-        if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
-            glfwSetWindowShouldClose(window, true);
+        // ==============================================
+        // PASS 1: Generate procedural image into FBO1
+        // ==============================================
 
-        glClearColor(0.02f, 0.02f, 0.08f, 1.0f);
+        glBindFramebuffer(GL_FRAMEBUFFER, FBO);
+
+        glViewport(0, 0, WIDTH, HEIGHT);
+
         glClear(GL_COLOR_BUFFER_BIT);
 
-        glUseProgram(shaderProgram);
+        glUseProgram(proceduralShader);
 
         glBindVertexArray(VAO);
 
-        glDrawArrays(GL_TRIANGLES, 0, 3);
+        glDrawArrays(GL_TRIANGLES, 0, 6);
+
+        // ==============================================
+        // PASS 2: Horizontal blur -> FBO2
+        // ==============================================
+
+        glBindFramebuffer(GL_FRAMEBUFFER, FBO2);
+
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        glUseProgram(blurShader);
+
+        glActiveTexture(GL_TEXTURE0);
+
+        glBindTexture(GL_TEXTURE_2D, framebufferTexture);
+
+        glUniform1i(
+            glGetUniformLocation(blurShader, "screenTexture"),
+            0);
+
+        glUniform1i(
+            glGetUniformLocation(blurShader, "horizontal"),
+            GL_TRUE);
+
+        glBindVertexArray(VAO);
+
+        glDrawArrays(GL_TRIANGLES, 0, 6);
+
+        // ==============================================
+        // PASS 3: Vertical blur -> Default framebuffer
+        // ==============================================
+
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+        glViewport(0, 0, WIDTH, HEIGHT);
+
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        glUseProgram(blurShader);
+
+        glActiveTexture(GL_TEXTURE0);
+
+        glBindTexture(GL_TEXTURE_2D, framebufferTexture2);
+
+        glUniform1i(
+            glGetUniformLocation(blurShader, "screenTexture"),
+            0);
+
+        glUniform1i(
+            glGetUniformLocation(blurShader, "horizontal"),
+            GL_FALSE);
+
+        glBindVertexArray(VAO);
+
+        glDrawArrays(GL_TRIANGLES, 0, 6);
 
         glfwSwapBuffers(window);
+
         glfwPollEvents();
     }
 
+    // --------------------------------------------------
+    // Cleanup
+    // --------------------------------------------------
 
-    // CLEANUP
+    glDeleteFramebuffers(1, &FBO);
 
-    glDeleteProgram(shaderProgram);
-    glDeleteVertexArrays(1, &VAO);
+    glDeleteTextures(1, &framebufferTexture);
+
     glDeleteBuffers(1, &VBO);
 
+    glDeleteVertexArrays(1, &VAO);
+
+    glDeleteProgram(screenShader);
+    glDeleteProgram(proceduralShader);
+
+    glDeleteFramebuffers(1, &FBO2);
+
+    glDeleteTextures(1, &framebufferTexture2);
+
+    glDeleteProgram(blurShader);
+
     glfwDestroyWindow(window);
+
     glfwTerminate();
 
     return 0;
-}*/
+}

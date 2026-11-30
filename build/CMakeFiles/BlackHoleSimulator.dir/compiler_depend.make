@@ -119,27 +119,13 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Micr
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\ctype.h"
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\clocale"
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\locale.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\vector"
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\fstream"
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\sstream"
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\string"
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: vcpkg_installed\x64-windows\include\glad\glad.h
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: vcpkg_installed\x64-windows\include\KHR\khrplatform.h
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: vcpkg_installed\x64-windows\include\GLFW\glfw3.h
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\filesystem"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\algorithm"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\chrono"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\__msvc_chrono.hpp"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\ratio"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\iomanip"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xlocmon"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xloctime"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\list"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\locale"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xlocbuf"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xlocmes"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\string_view"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\vector"
-CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xfilesystem_abi.h"
 
 
 
@@ -156,8 +142,6 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Micr
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\yvals_core.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\intrin0.inl.h":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\filesystem":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\vcruntime.h":
 
@@ -200,10 +184,6 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Micr
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\smmintrin.h":
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wstdlib.h":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xlocbuf":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\__msvc_chrono.hpp":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\cmath":
 
@@ -361,8 +341,6 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Micr
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xthreads.h":
 
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xlocmon":
-
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xtimec.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\ctime":
@@ -391,6 +369,8 @@ vcpkg_installed\x64-windows\include\GLFW\glfw3.h:
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\locale.h":
 
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\vector":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\fstream":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\sstream":
@@ -398,25 +378,3 @@ vcpkg_installed\x64-windows\include\GLFW\glfw3.h:
 vcpkg_installed\x64-windows\include\glad\glad.h:
 
 vcpkg_installed\x64-windows\include\KHR\khrplatform.h:
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\algorithm":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\chrono":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\ratio":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\iomanip":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xloctime":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\list":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\locale":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xlocmes":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\string_view":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\vector":
-
-"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xfilesystem_abi.h":
