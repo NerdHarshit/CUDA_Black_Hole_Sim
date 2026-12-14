@@ -46,10 +46,10 @@ RM = "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\Common7\IDE
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "C:\Users\HARSHIT\Desktop\Black Hole Simulator"
+CMAKE_SOURCE_DIR = C:\Users\HARSHIT\Desktop\BlackHoleSimulator
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "C:\Users\HARSHIT\Desktop\Black Hole Simulator\build"
+CMAKE_BINARY_DIR = C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -76,9 +76,9 @@ rebuild_cache\fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\HARSHIT\Desktop\Black Hole Simulator\build\CMakeFiles" "C:\Users\HARSHIT\Desktop\Black Hole Simulator\build\\CMakeFiles\progress.marks"
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\\CMakeFiles\progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 /nologo -$(MAKEFLAGS) all
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\HARSHIT\Desktop\Black Hole Simulator\build\CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -118,6 +118,30 @@ BlackHoleSimulator\fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\build
 .PHONY : BlackHoleSimulator\fast
 
+src\Cuda\renderer.obj: src\Cuda\renderer.cu.obj
+.PHONY : src\Cuda\renderer.obj
+
+# target to build an object file
+src\Cuda\renderer.cu.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj
+.PHONY : src\Cuda\renderer.cu.obj
+
+src\Cuda\renderer.i: src\Cuda\renderer.cu.i
+.PHONY : src\Cuda\renderer.i
+
+# target to preprocess a source file
+src\Cuda\renderer.cu.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.i
+.PHONY : src\Cuda\renderer.cu.i
+
+src\Cuda\renderer.s: src\Cuda\renderer.cu.s
+.PHONY : src\Cuda\renderer.s
+
+# target to generate assembly for a file
+src\Cuda\renderer.cu.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.s
+.PHONY : src\Cuda\renderer.cu.s
+
 src\main.obj: src\main.cpp.obj
 .PHONY : src\main.obj
 
@@ -151,6 +175,9 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... BlackHoleSimulator
+	@echo ... src/Cuda/renderer.obj
+	@echo ... src/Cuda/renderer.i
+	@echo ... src/Cuda/renderer.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

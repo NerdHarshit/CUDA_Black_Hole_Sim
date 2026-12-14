@@ -43,10 +43,10 @@ RM = "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\Common7\IDE
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "C:\Users\HARSHIT\Desktop\Black Hole Simulator"
+CMAKE_SOURCE_DIR = C:\Users\HARSHIT\Desktop\BlackHoleSimulator
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "C:\Users\HARSHIT\Desktop\Black Hole Simulator\build"
+CMAKE_BINARY_DIR = C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -70,14 +70,14 @@ clean: CMakeFiles\BlackHoleSimulator.dir\clean
 CMakeFiles\BlackHoleSimulator.dir\all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="C:\Users\HARSHIT\Desktop\Black Hole Simulator\build\CMakeFiles" --progress-num=1,2 "Built target BlackHoleSimulator"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=1,2,3,4 "Built target BlackHoleSimulator"
 .PHONY : CMakeFiles\BlackHoleSimulator.dir\all
 
 # Build rule for subdir invocation for target.
 CMakeFiles\BlackHoleSimulator.dir\rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\HARSHIT\Desktop\Black Hole Simulator\build\CMakeFiles" 2
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles 4
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\all
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\HARSHIT\Desktop\Black Hole Simulator\build\CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles 0
 .PHONY : CMakeFiles\BlackHoleSimulator.dir\rule
 
 # Convenience name for target.

@@ -1,14 +1,43 @@
 #include <iostream>
-#include <vector>
 #include <fstream>
 #include <sstream>
 #include <string>
 
+#ifdef _WIN32
+#include <windows.h>
+extern "C" {
+    __declspec(dllexport) unsigned long NvOptimusEnablement = 0x00000001;
+}
+#endif
+
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
+#include <cuda_runtime.h>
+#include <cuda_gl_interop.h>
+
 // --------------------------------------------------
-// Shader loader
+// CUDA FUNCTION DECLARATIONS
+// --------------------------------------------------
+
+extern "C" void registerTexture(
+    GLuint texture,
+    cudaGraphicsResource **resource);
+
+extern "C" void renderCUDA(
+    cudaGraphicsResource *resource,
+    int width,
+    int height);
+
+extern "C" void unregisterTexture(
+    cudaGraphicsResource *resource);
+
+extern "C" void printCUDADevice();
+
+extern "C" void checkGLInterop();
+
+// --------------------------------------------------
+// SHADER LOADER
 // --------------------------------------------------
 
 std::string loadShader(const std::string &path)
@@ -28,7 +57,7 @@ std::string loadShader(const std::string &path)
 }
 
 // --------------------------------------------------
-// Shader compilation
+// SHADER COMPILATION
 // --------------------------------------------------
 
 GLuint compileShader(GLenum type, const std::string &source)
@@ -61,7 +90,7 @@ GLuint compileShader(GLenum type, const std::string &source)
 }
 
 // --------------------------------------------------
-// Shader program creation
+// SHADER PROGRAM CREATION
 // --------------------------------------------------
 
 GLuint createShaderProgram(
@@ -84,6 +113,7 @@ GLuint createShaderProgram(
     {
         if (vertexShader)
             glDeleteShader(vertexShader);
+
         if (fragmentShader)
             glDeleteShader(fragmentShader);
 
@@ -114,9 +144,6 @@ GLuint createShaderProgram(
         program = 0;
     }
 
-    glDetachShader(program, vertexShader);
-    glDetachShader(program, fragmentShader);
-
     glDeleteShader(vertexShader);
     glDeleteShader(fragmentShader);
 
@@ -124,7 +151,7 @@ GLuint createShaderProgram(
 }
 
 // --------------------------------------------------
-// Main
+// MAIN
 // --------------------------------------------------
 
 int main()
@@ -132,7 +159,9 @@ int main()
     const int WIDTH = 1280;
     const int HEIGHT = 720;
 
-    // GLFW initialization
+    // ==============================================
+    // 1. GLFW INITIALIZATION
+    // ==============================================
 
     if (!glfwInit())
         return -1;
@@ -142,9 +171,11 @@ int main()
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     GLFWwindow *window = glfwCreateWindow(
-        WIDTH, HEIGHT,
-        "Framebuffer Experiment",
-        nullptr, nullptr);
+        WIDTH,
+        HEIGHT,
+        "CUDA Black Hole Simulator",
+        nullptr,
+        nullptr);
 
     if (!window)
     {
@@ -154,46 +185,65 @@ int main()
 
     glfwMakeContextCurrent(window);
 
+    glfwSwapInterval(1);
+
+    // ==============================================
+    // 2. GLAD INITIALIZATION
+    // ==============================================
+
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
     {
+        std::cerr << "Failed to initialize GLAD!\n";
+
+        glfwDestroyWindow(window);
         glfwTerminate();
+
         return -1;
     }
 
-    std::cout << "Renderer: "
+    std::cout << "OpenGL Renderer: "
               << glGetString(GL_RENDERER) << "\n";
+
+    std::cout << "OpenGL Version: "
+              << glGetString(GL_VERSION) << "\n";
 
     glViewport(0, 0, WIDTH, HEIGHT);
 
-    // --------------------------------------------------
-    // Create shader programs
-    // --------------------------------------------------
+    printCUDADevice();
+
+    std::cout << "OpenGL Renderer: "
+              << glGetString(GL_RENDERER) << std::endl;
+
+    std::cout << "OpenGL Vendor: "
+              << glGetString(GL_VENDOR) << std::endl;
+
+    checkGLInterop();
+
+    // ==============================================
+    // 3. CREATE SHADER PROGRAM
+    // ==============================================
 
     GLuint screenShader = createShaderProgram(
         "shaders/vertex.glsl",
         "shaders/fragment.glsl");
 
-    GLuint proceduralShader = createShaderProgram(
-        "shaders/vertex.glsl",
-        "shaders/procedural.glsl");
-
-    GLuint blurShader = createShaderProgram(
-        "shaders/vertex.glsl",
-        "shaders/blur.glsl");
-
-    if (!screenShader || !proceduralShader || !blurShader)
+    if (!screenShader)
     {
+        std::cerr << "Failed to create shader program!\n";
+
+        glfwDestroyWindow(window);
         glfwTerminate();
+
         return -1;
     }
 
-    // --------------------------------------------------
-    // Fullscreen rectangle
-    // --------------------------------------------------
+    // ==============================================
+    // 4. FULLSCREEN RECTANGLE
+    // ==============================================
 
     float vertices[] =
         {
-            // Position              // UV
+            // Position          // UV
 
             -1.0f, 1.0f, 0.0f, 0.0f, 1.0f,
             -1.0f, -1.0f, 0.0f, 0.0f, 0.0f,
@@ -218,103 +268,39 @@ int main()
         vertices,
         GL_STATIC_DRAW);
 
+    // Position attribute
+
     glVertexAttribPointer(
-        0, 3, GL_FLOAT, GL_FALSE,
-        5 * sizeof(float), (void *)0);
+        0,
+        3,
+        GL_FLOAT,
+        GL_FALSE,
+        5 * sizeof(float),
+        (void *)0);
 
     glEnableVertexAttribArray(0);
 
+    // Texture coordinate attribute
+
     glVertexAttribPointer(
-        1, 2, GL_FLOAT, GL_FALSE,
+        1,
+        2,
+        GL_FLOAT,
+        GL_FALSE,
         5 * sizeof(float),
         (void *)(3 * sizeof(float)));
 
     glEnableVertexAttribArray(1);
 
-    // --------------------------------------------------
-    // Create framebuffer texture
-    // --------------------------------------------------
+    // ==============================================
+    // 5. CREATE OPENGL TEXTURE
+    // ==============================================
 
-    GLuint framebufferTexture;
+    GLuint cudaTexture;
 
-    glGenTextures(1, &framebufferTexture);
+    glGenTextures(1, &cudaTexture);
 
-    glBindTexture(GL_TEXTURE_2D, framebufferTexture);
-
-    glTexImage2D(
-        GL_TEXTURE_2D,
-        0,
-        GL_RGBA8,
-        WIDTH,
-        HEIGHT,
-        0,
-        GL_RGBA,
-        GL_UNSIGNED_BYTE,
-        nullptr);
-
-    glTexParameteri(
-        GL_TEXTURE_2D,
-        GL_TEXTURE_MIN_FILTER,
-        GL_LINEAR);
-
-    glTexParameteri(
-        GL_TEXTURE_2D,
-        GL_TEXTURE_MAG_FILTER,
-        GL_LINEAR);
-
-    glTexParameteri(
-        GL_TEXTURE_2D,
-        GL_TEXTURE_WRAP_S,
-        GL_CLAMP_TO_EDGE);
-
-    glTexParameteri(
-        GL_TEXTURE_2D,
-        GL_TEXTURE_WRAP_T,
-        GL_CLAMP_TO_EDGE);
-
-    // --------------------------------------------------
-    // Create framebuffer object
-    // --------------------------------------------------
-
-    GLuint FBO;
-
-    glGenFramebuffers(1, &FBO);
-
-    glBindFramebuffer(GL_FRAMEBUFFER, FBO);
-
-    glFramebufferTexture2D(
-        GL_FRAMEBUFFER,
-        GL_COLOR_ATTACHMENT0,
-        GL_TEXTURE_2D,
-        framebufferTexture,
-        0);
-
-    // Check framebuffer completeness
-
-    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
-    {
-        std::cerr << "Framebuffer is incomplete!\n";
-        return -1;
-    }
-
-    std::cout << "Framebuffer created successfully!\n";
-
-    // Return to default framebuffer
-
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-
-    // make the second framebuffer object!
-    //  --------------------------------------------------
-    // Create second framebuffer and texture
-    // --------------------------------------------------
-
-    GLuint FBO2;
-    GLuint framebufferTexture2;
-
-    glGenFramebuffers(1, &FBO2);
-    glGenTextures(1, &framebufferTexture2);
-
-    glBindTexture(GL_TEXTURE_2D, framebufferTexture2);
+    glBindTexture(GL_TEXTURE_2D, cudaTexture);
 
     glTexImage2D(
         GL_TEXTURE_2D,
@@ -347,77 +333,45 @@ int main()
         GL_TEXTURE_WRAP_T,
         GL_CLAMP_TO_EDGE);
 
-    glBindFramebuffer(GL_FRAMEBUFFER, FBO2);
+    // ==============================================
+    // 6. REGISTER TEXTURE WITH CUDA
+    // ==============================================
 
-    glFramebufferTexture2D(
-        GL_FRAMEBUFFER,
-        GL_COLOR_ATTACHMENT0,
-        GL_TEXTURE_2D,
-        framebufferTexture2,
-        0);
+    cudaGraphicsResource *cudaResource = nullptr;
 
-    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
-    {
-        std::cerr << "Second framebuffer is incomplete!\n";
-    }
+    registerTexture(cudaTexture, &cudaResource);
 
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    std::cout << "OpenGL texture registered with CUDA!\n";
 
-    // --------------------------------------------------
-    // Render loop
-    // --------------------------------------------------
+    // ==============================================
+    // 7. GET TEXTURE UNIFORM LOCATION
+    // ==============================================
 
-    // --------------------------------------------------
-    // Render loop
-    // --------------------------------------------------
+    glUseProgram(screenShader);
+
+    GLint textureLocation =
+        glGetUniformLocation(screenShader, "screenTexture");
+
+    glUniform1i(textureLocation, 0);
+
+    // ==============================================
+    // 8. RENDER LOOP
+    // ==============================================
 
     while (!glfwWindowShouldClose(window))
     {
-        // ==============================================
-        // PASS 1: Generate procedural image into FBO1
-        // ==============================================
+        // ------------------------------------------
+        // PASS 1: CUDA GENERATES THE IMAGE
+        // ------------------------------------------
 
-        glBindFramebuffer(GL_FRAMEBUFFER, FBO);
+        renderCUDA(
+            cudaResource,
+            WIDTH,
+            HEIGHT);
 
-        glViewport(0, 0, WIDTH, HEIGHT);
-
-        glClear(GL_COLOR_BUFFER_BIT);
-
-        glUseProgram(proceduralShader);
-
-        glBindVertexArray(VAO);
-
-        glDrawArrays(GL_TRIANGLES, 0, 6);
-
-        // ==============================================
-        // PASS 2: Horizontal blur -> FBO2
-        // ==============================================
-
-        glBindFramebuffer(GL_FRAMEBUFFER, FBO2);
-
-        glClear(GL_COLOR_BUFFER_BIT);
-
-        glUseProgram(blurShader);
-
-        glActiveTexture(GL_TEXTURE0);
-
-        glBindTexture(GL_TEXTURE_2D, framebufferTexture);
-
-        glUniform1i(
-            glGetUniformLocation(blurShader, "screenTexture"),
-            0);
-
-        glUniform1i(
-            glGetUniformLocation(blurShader, "horizontal"),
-            GL_TRUE);
-
-        glBindVertexArray(VAO);
-
-        glDrawArrays(GL_TRIANGLES, 0, 6);
-
-        // ==============================================
-        // PASS 3: Vertical blur -> Default framebuffer
-        // ==============================================
+        // ------------------------------------------
+        // PASS 2: OPENGL DISPLAYS THE IMAGE
+        // ------------------------------------------
 
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -425,49 +379,38 @@ int main()
 
         glClear(GL_COLOR_BUFFER_BIT);
 
-        glUseProgram(blurShader);
+        glUseProgram(screenShader);
 
         glActiveTexture(GL_TEXTURE0);
 
-        glBindTexture(GL_TEXTURE_2D, framebufferTexture2);
-
-        glUniform1i(
-            glGetUniformLocation(blurShader, "screenTexture"),
-            0);
-
-        glUniform1i(
-            glGetUniformLocation(blurShader, "horizontal"),
-            GL_FALSE);
+        glBindTexture(GL_TEXTURE_2D, cudaTexture);
 
         glBindVertexArray(VAO);
 
         glDrawArrays(GL_TRIANGLES, 0, 6);
+
+        // ------------------------------------------
+        // SWAP BUFFERS
+        // ------------------------------------------
 
         glfwSwapBuffers(window);
 
         glfwPollEvents();
     }
 
-    // --------------------------------------------------
-    // Cleanup
-    // --------------------------------------------------
+    // ==============================================
+    // 9. CLEANUP
+    // ==============================================
 
-    glDeleteFramebuffers(1, &FBO);
+    unregisterTexture(cudaResource);
 
-    glDeleteTextures(1, &framebufferTexture);
+    glDeleteTextures(1, &cudaTexture);
 
     glDeleteBuffers(1, &VBO);
 
     glDeleteVertexArrays(1, &VAO);
 
     glDeleteProgram(screenShader);
-    glDeleteProgram(proceduralShader);
-
-    glDeleteFramebuffers(1, &FBO2);
-
-    glDeleteTextures(1, &framebufferTexture2);
-
-    glDeleteProgram(blurShader);
 
     glfwDestroyWindow(window);
 
