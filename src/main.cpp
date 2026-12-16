@@ -36,6 +36,8 @@ extern "C" void printCUDADevice();
 
 extern "C" void checkGLInterop();
 
+extern "C" void runPhysicsValidation();
+
 // --------------------------------------------------
 // SHADER LOADER
 // --------------------------------------------------
@@ -218,6 +220,8 @@ int main()
               << glGetString(GL_VENDOR) << std::endl;
 
     checkGLInterop();
+
+    runPhysicsValidation();
 
     // ==============================================
     // 3. CREATE SHADER PROGRAM

@@ -4,6 +4,8 @@ file(REMOVE_RECURSE
   "BlackHoleSimulator.lib"
   "BlackHoleSimulator.pdb"
   "CMakeFiles/BlackHoleSimulator.dir/cmake_device_link.obj"
+  "CMakeFiles/BlackHoleSimulator.dir/src/Camera/Camera.cpp.obj"
+  "CMakeFiles/BlackHoleSimulator.dir/src/Camera/Camera.cpp.obj.d"
   "CMakeFiles/BlackHoleSimulator.dir/src/Cuda/renderer.cu.obj"
   "CMakeFiles/BlackHoleSimulator.dir/src/Cuda/renderer.cu.obj.d"
   "CMakeFiles/BlackHoleSimulator.dir/src/main.cpp.obj"

@@ -118,6 +118,30 @@ BlackHoleSimulator\fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\build
 .PHONY : BlackHoleSimulator\fast
 
+src\Camera\Camera.obj: src\Camera\Camera.cpp.obj
+.PHONY : src\Camera\Camera.obj
+
+# target to build an object file
+src\Camera\Camera.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj
+.PHONY : src\Camera\Camera.cpp.obj
+
+src\Camera\Camera.i: src\Camera\Camera.cpp.i
+.PHONY : src\Camera\Camera.i
+
+# target to preprocess a source file
+src\Camera\Camera.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.i
+.PHONY : src\Camera\Camera.cpp.i
+
+src\Camera\Camera.s: src\Camera\Camera.cpp.s
+.PHONY : src\Camera\Camera.s
+
+# target to generate assembly for a file
+src\Camera\Camera.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.s
+.PHONY : src\Camera\Camera.cpp.s
+
 src\Cuda\renderer.obj: src\Cuda\renderer.cu.obj
 .PHONY : src\Cuda\renderer.obj
 
@@ -175,6 +199,9 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... BlackHoleSimulator
+	@echo ... src/Camera/Camera.obj
+	@echo ... src/Camera/Camera.i
+	@echo ... src/Camera/Camera.s
 	@echo ... src/Cuda/renderer.obj
 	@echo ... src/Cuda/renderer.i
 	@echo ... src/Cuda/renderer.s

@@ -238,6 +238,218 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\fstream"
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\sstream"
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\string"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\windows.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winapifamily.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winpackagefamily.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\sdkddkver.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\excpt.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\stdarg.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\windef.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\minwindef.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\specstrings.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\specstrings_strict.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\specstrings_undef.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\driverspecs.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\sdv_driverspecs.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnt.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\kernelspecs.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\basetsd.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\guiddef.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\apiset.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\ktmtypes.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winbase.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\apisetcconv.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\minwinbase.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\apiquery2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\processenv.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\fileapifromapp.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\fileapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\debugapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\utilapiset.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\handleapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\errhandlingapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\fibersapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\namedpipeapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\profileapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\heapapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ioapiset.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\synchapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\interlockedapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\processthreadsapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\sysinfoapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\memoryapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\enclaveapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\threadpoollegacyapiset.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\threadpoolapiset.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\jobapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\jobapi2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wow64apiset.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\libloaderapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\securitybaseapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\namespaceapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\systemtopologyapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\processtopologyapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\securityappcontainer.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\realtimeapiset.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winerror.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\timezoneapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wingdi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winuser.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\tvout.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnls.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\datetimeapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\stringapiset.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnls.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wincon.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wincontypes.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\consoleapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\consoleapi2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\consoleapi3.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winver.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\verrsrc.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winreg.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\reason.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnetwk.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\wnnc.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\cderr.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\dde.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ddeml.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\dlgs.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\lzexpand.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsystem.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mciapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmiscapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmiscapi2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\playsoundapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmeapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\timeapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\joystickapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\nb30.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpc.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcdce.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcdcep.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\rpcnsi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcnterr.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcasync.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\shellapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winperf.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winsock.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\inaddr.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wincrypt.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\bcrypt.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ncrypt.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\dpapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winefs.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winscard.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\wtypes.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcndr.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\rpcnsip.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcsal.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\wtypesbase.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\guiddef.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winioctl.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winsmcrd.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winspool.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\prsht.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ole2.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\objbase.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\combaseapi.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\unknwnbase.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\objidlbase.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\guiddef.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\cguid.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\coml2api.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\objidl.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\unknwn.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\propidlbase.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\oaidl.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\urlmon.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\oleidl.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\servprov.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\msxml.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\propidl.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\oleauto.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\commdlg.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\prsht.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\stralign.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winsvc.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mcx.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\imm.h"
+CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ime_cmodes.h"
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: vcpkg_installed\x64-windows\include\glad\glad.h
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: vcpkg_installed\x64-windows\include\KHR\khrplatform.h
 CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: vcpkg_installed\x64-windows\include\GLFW\glfw3.h
@@ -303,6 +515,8 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\concurrencysal.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wincon.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xatomic.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\cstdint":
@@ -313,7 +527,11 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\crt\host_config.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcndr.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\crtdefs.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\consoleapi.h":
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_malloc.h":
 
@@ -324,6 +542,8 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\corecrt.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\yvals.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\minwinbase.h":
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\stdio.h":
 
@@ -341,11 +561,17 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\vcruntime_exception.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\heapapi.h":
+
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\malloc.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\unknwnbase.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xkeycheck.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\stdarg.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ime_cmodes.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\type_traits":
 
@@ -357,17 +583,27 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\device_types.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmeapi.h":
+
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\corecrt_search.h":
 
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\ctype.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winscard.h":
+
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\corecrt_wctype.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mcx.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\ktmtypes.h":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\sm_20_intrinsics.hpp":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\driver_types.h":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\vector_functions.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winuser.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\limits.h":
 
@@ -377,9 +613,13 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\corecrt_math.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\guiddef.h":
+
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\surface_types.h":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\texture_types.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\datetimeapi.h":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\library_types.h":
 
@@ -397,6 +637,12 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\stdlib.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winver.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\specstrings_undef.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winpackagefamily.h":
+
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\corecrt_malloc.h":
 
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\corecrt_wstdlib.h":
@@ -409,11 +655,19 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\vector_functions.hpp":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcdce.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\cstddef":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\fileapi.h":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\crt\common_functions.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\oleidl.h":
+
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\string.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\apiquery2.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\__msvc_system_error_abi.hpp":
 
@@ -426,6 +680,8 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\corecrt_terminate.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\vcruntime_string.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\nb30.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\new":
 
@@ -445,17 +701,27 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\stdint.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\stralign.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xtr1common":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xstddef":
 
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\math.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\bcrypt.h":
+
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\stdio.h":
 
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\corecrt_wstdio.h":
 
 "C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\assert.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\commdlg.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\sysinfoapi.h":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\crt\math_functions.h":
 
@@ -485,6 +751,8 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\sm_32_atomic_functions.hpp":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\windows.h":
+
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\sm_35_atomic_functions.h":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\sm_60_atomic_functions.h":
@@ -500,6 +768,8 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\pmmintrin.h":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\sm_32_intrinsics.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\sdv_driverspecs.h":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\sm_32_intrinsics.hpp":
 
@@ -517,7 +787,17 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\crt\sm_80_rt.hpp":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\windef.h":
+
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\crt\sm_90_rt.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\objidl.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ole2.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\handleapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\utilapiset.h":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\crt\sm_90_rt.hpp":
 
@@ -533,6 +813,8 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\crt\cudacc_ext.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\wnnc.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\cctype":
 
 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include\device_launch_parameters.h":
@@ -540,6 +822,10 @@ CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj: "C:\Program Files (x86)\Wind
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\utility":
 
 vcpkg_installed\x64-windows\include\glad\glad.h:
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winioctl.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h":
 
 vcpkg_installed\x64-windows\include\KHR\khrplatform.h:
 
@@ -573,6 +859,8 @@ vcpkg_installed\x64-windows\include\KHR\khrplatform.h:
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wstdlib.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\stringapiset.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\intrin0.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\intrin0.inl.h":
@@ -589,6 +877,8 @@ vcpkg_installed\x64-windows\include\KHR\khrplatform.h:
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\string.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winsmcrd.h":
+
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_memory.h":
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_memcpy_s.h":
@@ -597,13 +887,21 @@ vcpkg_installed\x64-windows\include\KHR\khrplatform.h:
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wstring.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\wtypes.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\cwchar":
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wconio.h":
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wctype.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpc.h":
+
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wio.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\oaidl.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\realtimeapiset.h":
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wprocess.h":
 
@@ -612,6 +910,8 @@ vcpkg_installed\x64-windows\include\KHR\khrplatform.h:
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\sys\stat.h":
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\sys\types.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\debugapi.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\intrin.h":
 
@@ -625,11 +925,15 @@ vcpkg_installed\x64-windows\include\KHR\khrplatform.h:
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\smmintrin.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\profileapi.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\mmintrin.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\tmmintrin.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\emmintrin.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\servprov.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xmmintrin.h":
 
@@ -651,11 +955,17 @@ vcpkg_installed\x64-windows\include\KHR\khrplatform.h:
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_terminate.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winreg.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xstring":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\errhandlingapi.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xmemory":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\limits":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ioapiset.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\cfloat":
 
@@ -669,15 +979,25 @@ vcpkg_installed\x64-windows\include\KHR\khrplatform.h:
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\atomic":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\shellapi.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xthreads.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xtimec.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\inaddr.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\ctime":
 
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\time.h":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmiscapi2.h":
+
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\xlocale":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\cguid.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\wtypesbase.h":
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\memory":
 
@@ -699,4 +1019,174 @@ vcpkg_installed\x64-windows\include\GLFW\glfw3.h:
 
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\sstream":
 
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winapifamily.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\sdkddkver.h":
+
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\include\excpt.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\minwindef.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\specstrings.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\specstrings_strict.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\driverspecs.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnt.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\kernelspecs.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\basetsd.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\apiset.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winbase.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\apisetcconv.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\libloaderapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\processenv.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\prsht.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\fileapifromapp.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\fibersapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\namedpipeapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\synchapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\interlockedapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\processthreadsapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\msxml.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\memoryapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\enclaveapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\threadpoollegacyapiset.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\threadpoolapiset.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\jobapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\jobapi2.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wow64apiset.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\securitybaseapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\namespaceapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\systemtopologyapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\processtopologyapi.h":
+
 "C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\GL\gl.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\securityappcontainer.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcnterr.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winerror.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\timezoneapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wingdi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\tvout.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnls.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wincontypes.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\consoleapi2.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\consoleapi3.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\verrsrc.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\reason.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnetwk.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\cderr.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\dde.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ddeml.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\dlgs.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\lzexpand.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsystem.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mciapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmiscapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\playsoundapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\timeapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\joystickapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcdcep.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\rpcnsi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcasync.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winperf.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winsock.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wincrypt.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ncrypt.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\dpapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winefs.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\rpcnsip.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcsal.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winspool.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\objbase.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\combaseapi.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\objidlbase.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\coml2api.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\unknwn.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\propidlbase.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\urlmon.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\propidl.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\oleauto.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winsvc.h":
+
+"C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\imm.h":

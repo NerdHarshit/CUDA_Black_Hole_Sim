@@ -92,22 +92,44 @@ CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CUDA source to assembly CMakeFiles/BlackHoleSimulator.dir/src/Cuda/renderer.cu.s"
 	$(CMAKE_COMMAND) -E cmake_unimplemented_variable CMAKE_CUDA_CREATE_ASSEMBLY_SOURCE
 
+CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\flags.make
+CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj: ..\src\Camera\Camera.cpp
+CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/BlackHoleSimulator.dir/src/Camera/Camera.cpp.obj"
+	$(CMAKE_COMMAND) -E cmake_cl_compile_depends --dep-file=CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj.d --working-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build --filter-prefix="Note: including file: " -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /showIncludes /FoCMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj /FdCMakeFiles\BlackHoleSimulator.dir\ /FS -c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\src\Camera\Camera.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/BlackHoleSimulator.dir/src/Camera/Camera.cpp.i"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe > CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.i @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\HARSHIT\Desktop\BlackHoleSimulator\src\Camera\Camera.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/BlackHoleSimulator.dir/src/Camera/Camera.cpp.s"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /FoNUL /FAs /FaCMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.s /c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\src\Camera\Camera.cpp
+<<
+
 # Object files for target BlackHoleSimulator
 BlackHoleSimulator_OBJECTS = \
 "CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj" \
-"CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj"
+"CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj"
 
 # External object files for target BlackHoleSimulator
 BlackHoleSimulator_EXTERNAL_OBJECTS =
 
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj
+CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\build.make
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: vcpkg_installed\x64-windows\debug\lib\glfw3dll.lib
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: vcpkg_installed\x64-windows\debug\lib\glm.lib
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: vcpkg_installed\x64-windows\debug\lib\glad.lib
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\cudart.lib"
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CUDA device code CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CUDA device code CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj"
 	C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\bin\nvcc.exe -forward-unknown-to-host-compiler -D_WINDOWS -Xcompiler=" /EHsc" -Xcompiler="-Zi -Ob0 -Od /RTC1" --generate-code=arch=compute_89,code=[compute_89,sm_89] -Xcompiler=-MDd -Wno-deprecated-gpu-targets -shared -dlink $(BlackHoleSimulator_OBJECTS) $(BlackHoleSimulator_EXTERNAL_OBJECTS) -o CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj   -LIBPATH:C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\lib\x64  vcpkg_installed\x64-windows\debug\lib\glm.lib vcpkg_installed\x64-windows\debug\lib\glad.lib opengl32.lib "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\cudart.lib" cudadevrt.lib cudart.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib  -Xcompiler=-FdC:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles\BlackHoleSimulator.dir\,-FS
 
 # Rule to build all files generated by this target.
@@ -117,13 +139,15 @@ CMakeFiles\BlackHoleSimulator.dir\build: CMakeFiles\BlackHoleSimulator.dir\cmake
 # Object files for target BlackHoleSimulator
 BlackHoleSimulator_OBJECTS = \
 "CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj" \
-"CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj"
+"CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj"
 
 # External object files for target BlackHoleSimulator
 BlackHoleSimulator_EXTERNAL_OBJECTS =
 
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj
+BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\build.make
 BlackHoleSimulator.exe: vcpkg_installed\x64-windows\debug\lib\glfw3dll.lib
 BlackHoleSimulator.exe: vcpkg_installed\x64-windows\debug\lib\glm.lib
@@ -131,7 +155,7 @@ BlackHoleSimulator.exe: vcpkg_installed\x64-windows\debug\lib\glad.lib
 BlackHoleSimulator.exe: "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\cudart.lib"
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\objects1.rsp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable BlackHoleSimulator.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable BlackHoleSimulator.exe"
 	"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E vs_link_exe --intdir=CMakeFiles\BlackHoleSimulator.dir --rc=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\rc.exe --mt=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\mt.exe --manifests -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\link.exe /nologo @CMakeFiles\BlackHoleSimulator.dir\objects1.rsp CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj @<<
  /out:BlackHoleSimulator.exe /implib:BlackHoleSimulator.lib /pdb:C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\BlackHoleSimulator.pdb /version:0.0 /machine:x64 /debug /INCREMENTAL /subsystem:console   -LIBPATH:C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\lib\x64  vcpkg_installed\x64-windows\debug\lib\glfw3dll.lib vcpkg_installed\x64-windows\debug\lib\glm.lib vcpkg_installed\x64-windows\debug\lib\glad.lib opengl32.lib "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\cudart.lib" cudadevrt.lib cudart.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib 
 <<

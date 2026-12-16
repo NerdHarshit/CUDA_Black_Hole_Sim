@@ -15,6 +15,7 @@ find_package(CUDAToolkit REQUIRED)
 add_executable(BlackHoleSimulator
     src/main.cpp
     src/Cuda/renderer.cu 
+    src/Camera/Camera.cpp 
 )
 
 set_target_properties(BlackHoleSimulator PROPERTIES CUDA_SEPARABLE_COMPILATION ON )

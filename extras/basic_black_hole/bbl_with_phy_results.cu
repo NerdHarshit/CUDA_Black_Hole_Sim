@@ -1,0 +1,895 @@
+#include <glad/glad.h>
+
+#include <cuda_runtime.h>
+#include <cuda_gl_interop.h>
+
+#include <cstdio>
+#include <cmath>
+
+// ==================================================
+// CUDA ERROR CHECKING
+// ==================================================
+
+#define CUDA_CHECK(call)                               \
+    {                                                  \
+        cudaError_t err = call;                        \
+        if (err != cudaSuccess)                        \
+        {                                              \
+            printf("CUDA ERROR: %s at line %d\n",      \
+                   cudaGetErrorString(err), __LINE__); \
+            return;                                    \
+        }                                              \
+    }
+
+// ==================================================
+// SIMULATION PARAMETERS
+// ==================================================
+
+#define RS 1.0f
+#define CAMERA_DISTANCE 20.0f
+#define ESCAPE_RADIUS 200.0f
+
+#define MAX_STEPS 12000
+#define MAX_DPSI 0.01f
+#define MAX_DU 0.02f
+
+#define PI 3.14159265359f
+
+// ==================================================
+// ORBIT EQUATION
+// ==================================================
+
+struct OrbitState
+{
+    float u;
+    float v;
+};
+
+enum RayResult
+{
+    RAY_CAPTURED,
+    RAY_ESCAPED,
+    RAY_UNRESOLVED,
+    RAY_INVALID
+};
+
+struct PhysicsTestResults
+{
+    int captureResult;
+    int escapeResult;
+
+    float photonSphereUError;
+    float photonSphereVError;
+    float criticalImpactParameter;
+};
+
+__device__ OrbitState orbitDerivative(OrbitState s)
+{
+    OrbitState result;
+
+    result.u = s.v;
+
+    result.v =
+        -s.u +
+        1.5f * RS * s.u * s.u;
+
+    return result;
+}
+
+// ==================================================
+// RK4 INTEGRATION
+// ==================================================
+
+__device__ OrbitState rk4Step(
+    OrbitState state,
+    float h)
+{
+    OrbitState k1 = orbitDerivative(state);
+
+    OrbitState s2;
+
+    s2.u = state.u + 0.5f * h * k1.u;
+    s2.v = state.v + 0.5f * h * k1.v;
+
+    OrbitState k2 = orbitDerivative(s2);
+
+    OrbitState s3;
+
+    s3.u = state.u + 0.5f * h * k2.u;
+    s3.v = state.v + 0.5f * h * k2.v;
+
+    OrbitState k3 = orbitDerivative(s3);
+
+    OrbitState s4;
+
+    s4.u = state.u + h * k3.u;
+    s4.v = state.v + h * k3.v;
+
+    OrbitState k4 = orbitDerivative(s4);
+
+    OrbitState result;
+
+    result.u = state.u +
+               (h / 6.0f) *
+                   (k1.u + 2.0f * k2.u + 2.0f * k3.u + k4.u);
+
+    result.v = state.v +
+               (h / 6.0f) *
+                   (k1.v + 2.0f * k2.v + 2.0f * k3.v + k4.v);
+
+    return result;
+}
+
+// ==================================================
+// HASH FUNCTION FOR STAR FIELD
+// ==================================================
+
+__device__ unsigned int hash2D(int x, int y)
+{
+    unsigned int n =
+        x * 374761393u +
+        y * 668265263u;
+
+    n = (n ^ (n >> 13)) * 1274126177u;
+
+    return n ^ (n >> 16);
+}
+
+// ==================================================
+// BACKGROUND STAR FIELD
+// ==================================================
+
+__device__ float smoothStep(float edge0, float edge1, float x)
+{
+    float t = fminf(1.0f, fmaxf(0.0f,
+                                (x - edge0) / (edge1 - edge0)));
+
+    return t * t * (3.0f - 2.0f * t);
+}
+
+__device__ uchar4 sampleSky(float3 direction)
+{
+    // =============================================
+    // 1. SPHERICAL ENVIRONMENT MAPPING
+    // =============================================
+
+    float u = atan2f(direction.y, direction.x) / (2.0f * PI) + 0.5f;
+
+    float v = asinf(fminf(1.0f,
+                          fmaxf(-1.0f, direction.z))) /
+                  PI +
+              0.5f;
+
+    u -= floorf(u);
+
+    // =============================================
+    // 2. COLOURFUL NEBULA BACKGROUND
+    // =============================================
+
+    float wave1 = 0.5f + 0.5f *
+                             sinf(2.0f * PI * (u * 2.0f + v * 1.5f));
+
+    float wave2 = 0.5f + 0.5f *
+                             sinf(2.0f * PI * (u * 3.0f - v * 2.0f));
+
+    float wave3 = 0.5f + 0.5f *
+                             cosf(2.0f * PI * (u * 1.5f + v * 3.0f));
+
+    float r = 12.0f + 13.0f * wave1;
+    float g = 15.0f + 20.0f * wave2;
+    float b = 30.0f + 30.0f * wave3;
+
+    // Purple / blue / green colour variation.
+
+    r += 8.0f * wave3;
+    g += 10.0f * wave1;
+    b += 12.0f * wave2;
+
+    // =============================================
+    // 3. SPHERICAL GRID
+    // =============================================
+
+    // 24 longitude divisions.
+
+    float lon = u * 24.0f;
+    float lonFraction = lon - floorf(lon);
+
+    float lonDistance =
+        fminf(lonFraction, 1.0f - lonFraction);
+
+    // 18 latitude divisions.
+
+    float lat = v * 18.0f;
+    float latFraction = lat - floorf(lat);
+
+    float latDistance =
+        fminf(latFraction, 1.0f - latFraction);
+
+    // Thin grid lines.
+
+    float lonLine =
+        1.0f - smoothStep(0.025f, 0.065f, lonDistance);
+
+    float latLine =
+        1.0f - smoothStep(0.025f, 0.065f, latDistance);
+
+    float grid = fmaxf(lonLine, latLine);
+
+    // Slightly stronger major divisions.
+
+    float majorLon = lon * (1.0f / 6.0f);
+    float majorLonFraction =
+        majorLon - floorf(majorLon);
+
+    float majorLonDistance =
+        fminf(majorLonFraction, 1.0f - majorLonFraction);
+
+    float majorLat = lat * (1.0f / 3.0f);
+    float majorLatFraction =
+        majorLat - floorf(majorLat);
+
+    float majorLatDistance =
+        fminf(majorLatFraction, 1.0f - majorLatFraction);
+
+    float majorGrid = fmaxf(
+        1.0f - smoothStep(0.012f, 0.035f,
+                          majorLonDistance),
+        1.0f - smoothStep(0.012f, 0.035f,
+                          majorLatDistance));
+
+    // Teal and lavender grid colours.
+
+    r += grid * 12.0f + majorGrid * 12.0f;
+    g += grid * 35.0f + majorGrid * 35.0f;
+    b += grid * 45.0f + majorGrid * 55.0f;
+
+    // =============================================
+    // 4. DENSE STAR FIELD
+    // =============================================
+
+    float gx = u * 600.0f;
+    float gy = v * 300.0f;
+
+    int ix = (int)floorf(gx);
+    int iy = (int)floorf(gy);
+
+    float fx = gx - ix;
+    float fy = gy - iy;
+
+    unsigned int hash = hash2D(ix, iy);
+
+    float randomValue =
+        (hash & 0x00FFFFFF) / 16777215.0f;
+
+    // Sparse but significantly denser than before.
+
+    if (randomValue > 0.990f)
+    {
+        float dx = fx - 0.5f;
+        float dy = fy - 0.5f;
+
+        float distance = sqrtf(dx * dx + dy * dy);
+
+        float radius = 0.12f;
+
+        // Rare brighter, larger stars.
+
+        if (randomValue > 0.998f)
+            radius = 0.24f;
+
+        if (distance < radius)
+        {
+            float brightness =
+                100.0f + randomValue * 155.0f;
+
+            // Slight variation in star colour.
+
+            float starTint =
+                ((hash >> 24) & 255) / 255.0f;
+
+            r += brightness * (0.75f + 0.25f * starTint);
+            g += brightness * 0.90f;
+            b += brightness * (0.85f + 0.15f * (1.0f - starTint));
+        }
+    }
+
+    // =============================================
+    // 5. OUTPUT
+    // =============================================
+
+    return make_uchar4(
+        (unsigned char)fminf(r, 255.0f),
+        (unsigned char)fminf(g, 255.0f),
+        (unsigned char)fminf(b, 255.0f),
+        255);
+}
+
+// ==================================================
+// TRACE A SINGLE PHOTON
+// ==================================================
+__device__ RayResult tracePhoton(
+    float nr,
+    float nt,
+    float &finalPsi,
+    float &finalU)
+{
+    float D = CAMERA_DISTANCE;
+
+    float fCamera = 1.0f - RS / D;
+
+    OrbitState state;
+
+    state.u = 1.0f / D;
+
+    state.v =
+        -sqrtf(fCamera) * nr /
+        (D * nt);
+
+    float psi = 0.0f;
+
+    for (int i = 0; i < MAX_STEPS; i++)
+    {
+        // Adaptive angular step.
+
+        float h = fminf(
+            MAX_DPSI,
+            MAX_DU / (fabsf(state.v) + 0.05f));
+
+        OrbitState next = rk4Step(state, h);
+
+        // Numerical validity.
+
+        if (!isfinite(next.u) ||
+            !isfinite(next.v))
+        {
+            return RAY_INVALID;
+        }
+
+        state = next;
+
+        psi += h;
+
+        // Event horizon.
+
+        if (state.u >= 1.0f / RS)
+        {
+            return RAY_CAPTURED;
+        }
+
+        // Escape into distant background.
+
+        if (state.u <= 1.0f / ESCAPE_RADIUS &&
+            state.v < 0.0f)
+        {
+            finalPsi = psi;
+            finalU = state.u;
+
+            return RAY_ESCAPED;
+        }
+    }
+
+    return RAY_UNRESOLVED;
+}
+
+__global__ void physicsValidationKernel(
+    PhysicsTestResults *results)
+{
+    if (threadIdx.x != 0 || blockIdx.x != 0)
+        return;
+
+    // =========================================
+    // TEST 1: PHOTON SPHERE
+    // =========================================
+
+    OrbitState photonSphere;
+
+    photonSphere.u = 2.0f / (3.0f * RS);
+    photonSphere.v = 0.0f;
+
+    float initialU = photonSphere.u;
+
+    // Integrate for many angular steps.
+
+    for (int i = 0; i < 10000; i++)
+    {
+        photonSphere = rk4Step(
+            photonSphere,
+            0.01f);
+    }
+
+    results->photonSphereUError =
+        fabsf(photonSphere.u - initialU);
+
+    results->photonSphereVError =
+        fabsf(photonSphere.v);
+
+    // =========================================
+    // TEST 2: CAPTURED PHOTON
+    // =========================================
+
+    float D = CAMERA_DISTANCE;
+
+    float f = 1.0f - RS / D;
+
+    // Deliberately below critical impact parameter.
+
+    float bCapture = 2.4f;
+
+    float ntCapture =
+        bCapture * sqrtf(f) / D;
+
+    float nrCapture =
+        -sqrtf(1.0f - ntCapture * ntCapture);
+
+    float psi = 0.0f;
+    float u = 0.0f;
+
+    RayResult captureResult = tracePhoton(
+        nrCapture,
+        ntCapture,
+        psi,
+        u);
+
+    results->captureResult = (int)captureResult;
+
+    // =========================================
+    // TEST 3: ESCAPING PHOTON
+    // =========================================
+
+    // Deliberately above critical impact parameter.
+
+    float bEscape = 3.0f;
+
+    float ntEscape =
+        bEscape * sqrtf(f) / D;
+
+    float nrEscape =
+        -sqrtf(1.0f - ntEscape * ntEscape);
+
+    psi = 0.0f;
+    u = 0.0f;
+
+    RayResult escapeResult = tracePhoton(
+        nrEscape,
+        ntEscape,
+        psi,
+        u);
+
+    results->escapeResult = (int)escapeResult;
+
+    // =========================================
+    // TEST 4: NUMERICAL CRITICAL IMPACT PARAMETER
+    // =========================================
+
+    float low = 2.4f;
+    float high = 3.0f;
+
+    for (int i = 0; i < 24; i++)
+    {
+        float mid = 0.5f * (low + high);
+
+        float nt =
+            mid * sqrtf(f) / D;
+
+        float nr =
+            -sqrtf(1.0f - nt * nt);
+
+        float testPsi = 0.0f;
+        float testU = 0.0f;
+
+        RayResult result = tracePhoton(
+            nr,
+            nt,
+            testPsi,
+            testU);
+
+        if (result == RAY_CAPTURED)
+            low = mid;
+        else
+            high = mid;
+    }
+
+    results->criticalImpactParameter =
+        0.5f * (low + high);
+}
+
+// ==================================================
+// CUDA BLACK HOLE RENDERER
+// ==================================================
+
+__global__ void renderBlackHole(
+    cudaSurfaceObject_t surface,
+    int width,
+    int height)
+{
+    int x = blockIdx.x * blockDim.x + threadIdx.x;
+    int y = blockIdx.y * blockDim.y + threadIdx.y;
+
+    if (x >= width || y >= height)
+        return;
+
+    // ------------------------------------------------
+    // 1. GENERATE CAMERA RAY
+    // ------------------------------------------------
+
+    float px =
+        2.0f * (x + 0.5f) / width - 1.0f;
+
+    float py =
+        1.0f - 2.0f * (y + 0.5f) / height;
+
+    float aspect = (float)width / height;
+
+    float tanHalfFov = tanf(30.0f * PI / 180.0f);
+
+    float dx = 1.0f;
+
+    float dy = px * aspect * tanHalfFov;
+
+    float dz = py * tanHalfFov;
+
+    float invLength =
+        rsqrtf(dx * dx + dy * dy + dz * dz);
+
+    dx *= invLength;
+    dy *= invLength;
+    dz *= invLength;
+
+    // ------------------------------------------------
+    // 2. CAMERA RADIAL AND TANGENTIAL COMPONENTS
+    // ------------------------------------------------
+
+    // Camera is at (-D, 0, 0).
+    // Outward radial direction is (-1, 0, 0).
+
+    float nr = -dx;
+
+    float nt = sqrtf(dy * dy + dz * dz);
+
+    // ------------------------------------------------
+    // 3. RADIAL RAYS
+    // ------------------------------------------------
+
+    if (nt < 0.00001f)
+    {
+        uchar4 pixel;
+
+        if (nr < 0.0f)
+        {
+            // Directly towards the black hole.
+
+            pixel = make_uchar4(0, 0, 0, 255);
+        }
+        else
+        {
+            // Directly away from the black hole.
+
+            pixel = make_uchar4(2, 3, 8, 255);
+        }
+
+        surf2Dwrite(
+            pixel,
+            surface,
+            x * sizeof(uchar4),
+            y);
+
+        return;
+    }
+
+    // ------------------------------------------------
+    // 4. INITIAL IMPACT PARAMETER
+    // ------------------------------------------------
+
+    float fCamera =
+        1.0f - RS / CAMERA_DISTANCE;
+
+    float impactParameter =
+        CAMERA_DISTANCE * nt / sqrtf(fCamera);
+
+    // ------------------------------------------------
+    // 5. INTEGRATE PHOTON TRAJECTORY
+    // ------------------------------------------------
+
+    float finalPsi = 0.0f;
+    float finalU = 0.0f;
+
+    RayResult result = tracePhoton(
+        nr,
+        nt,
+        finalPsi,
+        finalU);
+
+    uchar4 pixel;
+
+    // ------------------------------------------------
+    // 6. CAPTURED PHOTON
+    // ------------------------------------------------
+
+    if (result == RAY_CAPTURED)
+    {
+        pixel = make_uchar4(0, 0, 0, 255);
+    }
+    else if (result == RAY_UNRESOLVED)
+    {
+        // Magenta: integration limit exceeded.
+        pixel = make_uchar4(255, 0, 255, 255);
+    }
+    else if (result == RAY_INVALID)
+    {
+        // Orange: numerical failure.
+        pixel = make_uchar4(255, 100, 0, 255);
+    }
+    else
+    {
+        // ------------------------------------------------
+        // 7. RECONSTRUCT FINAL ESCAPE DIRECTION
+        // ------------------------------------------------
+
+        float cosPsi = cosf(finalPsi);
+        float sinPsi = sinf(finalPsi);
+
+        // Initial radial basis: (-1, 0, 0).
+
+        float3 er = make_float3(
+            -cosPsi,
+            (dy / nt) * sinPsi,
+            (dz / nt) * sinPsi);
+
+        // Initial tangential basis.
+
+        float3 et = make_float3(
+            sinPsi,
+            (dy / nt) * cosPsi,
+            (dz / nt) * cosPsi);
+
+        float f =
+            1.0f - RS * finalU;
+
+        float radialComponent = sqrtf(
+            fmaxf(
+                0.0f,
+                1.0f -
+                    impactParameter * impactParameter *
+                        finalU * finalU * f));
+
+        float tangentialComponent =
+            impactParameter * finalU;
+
+        float3 finalDirection;
+
+        finalDirection.x =
+            radialComponent * er.x +
+            tangentialComponent * et.x;
+
+        finalDirection.y =
+            radialComponent * er.y +
+            tangentialComponent * et.y;
+
+        finalDirection.z =
+            radialComponent * er.z +
+            tangentialComponent * et.z;
+
+        // ------------------------------------------------
+        // 8. SAMPLE DISTORTED BACKGROUND
+        // ------------------------------------------------
+
+        pixel = sampleSky(finalDirection);
+    }
+
+    // ------------------------------------------------
+    // 9. WRITE PIXEL TO OPENGL TEXTURE
+    // ------------------------------------------------
+
+    surf2Dwrite(
+        pixel,
+        surface,
+        x * sizeof(uchar4),
+        y);
+}
+
+// ==================================================
+// CUDA / OPENGL INTEROPERABILITY
+// ==================================================
+
+#ifdef __cplusplus
+extern "C"
+{
+#endif
+
+    void registerTexture(
+        GLuint texture,
+        cudaGraphicsResource **resource)
+    {
+        CUDA_CHECK(cudaGraphicsGLRegisterImage(
+            resource,
+            texture,
+            GL_TEXTURE_2D,
+            cudaGraphicsRegisterFlagsSurfaceLoadStore));
+    }
+
+    void renderCUDA(
+        cudaGraphicsResource *resource,
+        int width,
+        int height)
+    {
+        CUDA_CHECK(cudaGraphicsMapResources(
+            1,
+            &resource));
+
+        cudaArray_t array;
+
+        CUDA_CHECK(cudaGraphicsSubResourceGetMappedArray(
+            &array,
+            resource,
+            0,
+            0));
+
+        cudaResourceDesc desc = {};
+
+        desc.resType = cudaResourceTypeArray;
+        desc.res.array.array = array;
+
+        cudaSurfaceObject_t surface;
+
+        CUDA_CHECK(cudaCreateSurfaceObject(
+            &surface,
+            &desc));
+
+        dim3 blockSize(16, 16);
+
+        dim3 gridSize(
+            (width + 15) / 16,
+            (height + 15) / 16);
+
+        renderBlackHole<<<gridSize, blockSize>>>(
+            surface,
+            width,
+            height);
+
+        CUDA_CHECK(cudaGetLastError());
+
+        CUDA_CHECK(cudaDeviceSynchronize());
+
+        CUDA_CHECK(cudaDestroySurfaceObject(surface));
+
+        CUDA_CHECK(cudaGraphicsUnmapResources(
+            1,
+            &resource));
+    }
+
+    void unregisterTexture(cudaGraphicsResource *resource)
+    {
+        cudaGraphicsUnregisterResource(resource);
+    }
+
+    void printCUDADevice()
+    {
+        int deviceCount = 0;
+
+        cudaGetDeviceCount(&deviceCount);
+
+        printf("CUDA Devices Found: %d\n", deviceCount);
+
+        for (int i = 0; i < deviceCount; i++)
+        {
+            cudaDeviceProp prop;
+
+            cudaGetDeviceProperties(&prop, i);
+
+            printf("Device %d: %s\n", i, prop.name);
+
+            printf("Compute Capability: %d.%d\n",
+                   prop.major, prop.minor);
+
+            printf("Total Global Memory: %.2f GB\n",
+                   prop.totalGlobalMem /
+                       (1024.0 * 1024.0 * 1024.0));
+        }
+    }
+
+    void checkGLInterop()
+    {
+        unsigned int count = 0;
+
+        int devices[8];
+
+        cudaError_t err = cudaGLGetDevices(
+            &count,
+            devices,
+            8,
+            cudaGLDeviceListAll);
+
+        if (err != cudaSuccess)
+        {
+            printf("cudaGLGetDevices failed: %s\n",
+                   cudaGetErrorString(err));
+
+            return;
+        }
+
+        printf("CUDA devices associated with OpenGL: %u\n",
+               count);
+
+        for (unsigned int i = 0; i < count; i++)
+        {
+            cudaDeviceProp prop;
+
+            cudaGetDeviceProperties(&prop, devices[i]);
+
+            printf("Interop Device: %s\n", prop.name);
+        }
+    }
+
+    void runPhysicsValidation()
+    {
+        PhysicsTestResults *deviceResults = nullptr;
+
+        PhysicsTestResults hostResults{};
+
+        cudaError_t err = cudaMalloc(
+            &deviceResults,
+            sizeof(PhysicsTestResults));
+
+        if (err != cudaSuccess)
+        {
+            printf("Physics validation allocation failed: %s\n",
+                   cudaGetErrorString(err));
+            return;
+        }
+
+        physicsValidationKernel<<<1, 1>>>(deviceResults);
+
+        err = cudaGetLastError();
+
+        if (err == cudaSuccess)
+            err = cudaDeviceSynchronize();
+
+        if (err == cudaSuccess)
+        {
+            err = cudaMemcpy(
+                &hostResults,
+                deviceResults,
+                sizeof(PhysicsTestResults),
+                cudaMemcpyDeviceToHost);
+        }
+
+        cudaFree(deviceResults);
+
+        if (err != cudaSuccess)
+        {
+            printf("Physics validation failed: %s\n",
+                   cudaGetErrorString(err));
+            return;
+        }
+
+        printf("\n========== PHYSICS VALIDATION ==========\n");
+
+        printf("Photon sphere radius: %.6f\n",
+               1.5f * RS);
+
+        printf("Critical impact parameter: %.6f\n",
+               1.5f * sqrtf(3.0f) * RS);
+
+        printf("\nPhoton sphere integration:\n");
+
+        printf("U error: %.10e\n",
+               hostResults.photonSphereUError);
+
+        printf("V error: %.10e\n",
+               hostResults.photonSphereVError);
+
+        printf("\nCapture test (b = 2.4): %d\n",
+               hostResults.captureResult);
+
+        printf("Escape test (b = 3.0): %d\n",
+               hostResults.escapeResult);
+
+        printf("Numerical critical impact parameter: %.8f\n",
+               hostResults.criticalImpactParameter);
+
+        printf("========================================\n\n");
+    }
+
+#ifdef __cplusplus
+}
+#endif
