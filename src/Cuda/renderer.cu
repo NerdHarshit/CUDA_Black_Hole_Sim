@@ -3,6 +3,8 @@
 #include <cuda_runtime.h>
 #include <cuda_gl_interop.h>
 
+#include "CameraParams.cuh"
+
 #include <cstdio>
 #include <cmath>
 
@@ -310,10 +312,11 @@ __device__ uchar4 sampleSky(float3 direction)
 __device__ RayResult tracePhoton(
     float nr,
     float nt,
+    float cameraRadius,
     float &finalPsi,
     float &finalU)
 {
-    float D = CAMERA_DISTANCE;
+    float D = cameraRadius;
 
     float fCamera = 1.0f - RS / D;
 
@@ -427,6 +430,7 @@ __global__ void physicsValidationKernel(
     RayResult captureResult = tracePhoton(
         nrCapture,
         ntCapture,
+        CAMERA_DISTANCE,
         psi,
         u);
 
@@ -452,6 +456,7 @@ __global__ void physicsValidationKernel(
     RayResult escapeResult = tracePhoton(
         nrEscape,
         ntEscape,
+        CAMERA_DISTANCE,
         psi,
         u);
 
@@ -480,6 +485,7 @@ __global__ void physicsValidationKernel(
         RayResult result = tracePhoton(
             nr,
             nt,
+            CAMERA_DISTANCE,
             testPsi,
             testU);
 
@@ -500,17 +506,19 @@ __global__ void physicsValidationKernel(
 __global__ void renderBlackHole(
     cudaSurfaceObject_t surface,
     int width,
-    int height)
+    int height,
+    CameraParams camera)
 {
+
     int x = blockIdx.x * blockDim.x + threadIdx.x;
     int y = blockIdx.y * blockDim.y + threadIdx.y;
 
     if (x >= width || y >= height)
         return;
 
-    // ------------------------------------------------
-    // 1. GENERATE CAMERA RAY
-    // ------------------------------------------------
+    // =============================================
+    // 1. PIXEL COORDINATES
+    // =============================================
 
     float px =
         2.0f * (x + 0.5f) / width - 1.0f;
@@ -520,35 +528,83 @@ __global__ void renderBlackHole(
 
     float aspect = (float)width / height;
 
-    float tanHalfFov = tanf(30.0f * PI / 180.0f);
+    float tanHalfFov =
+        tanf(camera.fov * 0.5f * PI / 180.0f);
 
-    float dx = 1.0f;
+    // =============================================
+    // 2. GENERATE WORLD-SPACE CAMERA RAY
+    // =============================================
 
-    float dy = px * aspect * tanHalfFov;
+    float3 direction;
 
-    float dz = py * tanHalfFov;
+    direction.x =
+        camera.forward.x +
+        px * aspect * tanHalfFov * camera.right.x +
+        py * tanHalfFov * camera.up.x;
 
-    float invLength =
-        rsqrtf(dx * dx + dy * dy + dz * dz);
+    direction.y =
+        camera.forward.y +
+        px * aspect * tanHalfFov * camera.right.y +
+        py * tanHalfFov * camera.up.y;
 
-    dx *= invLength;
-    dy *= invLength;
-    dz *= invLength;
+    direction.z =
+        camera.forward.z +
+        px * aspect * tanHalfFov * camera.right.z +
+        py * tanHalfFov * camera.up.z;
 
-    // ------------------------------------------------
-    // 2. CAMERA RADIAL AND TANGENTIAL COMPONENTS
-    // ------------------------------------------------
+    float invLength = rsqrtf(
+        direction.x * direction.x +
+        direction.y * direction.y +
+        direction.z * direction.z);
 
-    // Camera is at (-D, 0, 0).
-    // Outward radial direction is (-1, 0, 0).
+    direction.x *= invLength;
+    direction.y *= invLength;
+    direction.z *= invLength;
 
-    float nr = -dx;
+    // =============================================
+    // 3. CAMERA POSITION AND RADIAL BASIS
+    // =============================================
 
-    float nt = sqrtf(dy * dy + dz * dz);
+    float3 er;
 
-    // ------------------------------------------------
-    // 3. RADIAL RAYS
-    // ------------------------------------------------
+    er.x = camera.position.x;
+    er.y = camera.position.y;
+    er.z = camera.position.z;
+
+    float cameraRadius = sqrtf(
+        er.x * er.x +
+        er.y * er.y +
+        er.z * er.z);
+
+    er.x /= cameraRadius;
+    er.y /= cameraRadius;
+    er.z /= cameraRadius;
+
+    // =============================================
+    // 4. RADIAL COMPONENT OF PHOTON
+    // =============================================
+
+    float nr =
+        direction.x * er.x +
+        direction.y * er.y +
+        direction.z * er.z;
+
+    // =============================================
+    // 5. TANGENTIAL COMPONENT
+    // =============================================
+
+    float tx = direction.x - nr * er.x;
+    float ty = direction.y - nr * er.y;
+    float tz = direction.z - nr * er.z;
+
+    float nt = sqrtf(
+        tx * tx +
+        ty * ty +
+        tz * tz);
+
+    // =============================================
+    // 6. RADIAL RAYS
+    // =============================================
 
     if (nt < 0.00001f)
     {
@@ -556,14 +612,10 @@ __global__ void renderBlackHole(
 
         if (nr < 0.0f)
         {
-            // Directly towards the black hole.
-
             pixel = make_uchar4(0, 0, 0, 255);
         }
         else
         {
-            // Directly away from the black hole.
-
             pixel = make_uchar4(2, 3, 8, 255);
         }
 
@@ -576,19 +628,29 @@ __global__ void renderBlackHole(
         return;
     }
 
-    // ------------------------------------------------
-    // 4. INITIAL IMPACT PARAMETER
-    // ------------------------------------------------
+    // =============================================
+    // 7. NORMALIZED TANGENTIAL BASIS
+    // =============================================
+
+    float3 et;
+
+    et.x = tx / nt;
+    et.y = ty / nt;
+    et.z = tz / nt;
+
+    // =============================================
+    // 8. IMPACT PARAMETER
+    // =============================================
 
     float fCamera =
-        1.0f - RS / CAMERA_DISTANCE;
+        1.0f - RS / cameraRadius;
 
     float impactParameter =
-        CAMERA_DISTANCE * nt / sqrtf(fCamera);
+        cameraRadius * nt / sqrtf(fCamera);
 
-    // ------------------------------------------------
-    // 5. INTEGRATE PHOTON TRAJECTORY
-    // ------------------------------------------------
+    // =============================================
+    // 9. INTEGRATE PHOTON
+    // =============================================
 
     float finalPsi = 0.0f;
     float finalU = 0.0f;
@@ -596,51 +658,71 @@ __global__ void renderBlackHole(
     RayResult result = tracePhoton(
         nr,
         nt,
+        cameraRadius,
         finalPsi,
         finalU);
 
     uchar4 pixel;
 
-    // ------------------------------------------------
-    // 6. CAPTURED PHOTON
-    // ------------------------------------------------
+    // =============================================
+    // 10. CAPTURED PHOTON
+    // =============================================
 
     if (result == RAY_CAPTURED)
     {
         pixel = make_uchar4(0, 0, 0, 255);
     }
+
     else if (result == RAY_UNRESOLVED)
     {
-        // Magenta: integration limit exceeded.
         pixel = make_uchar4(255, 0, 255, 255);
     }
+
     else if (result == RAY_INVALID)
     {
-        // Orange: numerical failure.
         pixel = make_uchar4(255, 100, 0, 255);
     }
+
     else
     {
-        // ------------------------------------------------
-        // 7. RECONSTRUCT FINAL ESCAPE DIRECTION
-        // ------------------------------------------------
+        // =========================================
+        // 11. RECONSTRUCT FINAL PHOTON DIRECTION
+        // =========================================
 
         float cosPsi = cosf(finalPsi);
         float sinPsi = sinf(finalPsi);
 
-        // Initial radial basis: (-1, 0, 0).
+        float3 erFinal;
 
-        float3 er = make_float3(
-            -cosPsi,
-            (dy / nt) * sinPsi,
-            (dz / nt) * sinPsi);
+        erFinal.x =
+            er.x * cosPsi +
+            et.x * sinPsi;
 
-        // Initial tangential basis.
+        erFinal.y =
+            er.y * cosPsi +
+            et.y * sinPsi;
 
-        float3 et = make_float3(
-            sinPsi,
-            (dy / nt) * cosPsi,
-            (dz / nt) * cosPsi);
+        erFinal.z =
+            er.z * cosPsi +
+            et.z * sinPsi;
+
+        float3 etFinal;
+
+        etFinal.x =
+            -er.x * sinPsi +
+            et.x * cosPsi;
+
+        etFinal.y =
+            -er.y * sinPsi +
+            et.y * cosPsi;
+
+        etFinal.z =
+            -er.z * sinPsi +
+            et.z * cosPsi;
+
+        // =========================================
+        // 12. FINAL RADIAL AND TANGENTIAL COMPONENTS
+        // =========================================
 
         float f =
             1.0f - RS * finalU;
@@ -655,36 +737,43 @@ __global__ void renderBlackHole(
         float tangentialComponent =
             impactParameter * finalU;
 
+        // =========================================
+        // 13. FINAL WORLD-SPACE DIRECTION
+        // =========================================
+
         float3 finalDirection;
 
         finalDirection.x =
-            radialComponent * er.x +
-            tangentialComponent * et.x;
+            radialComponent * erFinal.x +
+            tangentialComponent * etFinal.x;
 
         finalDirection.y =
-            radialComponent * er.y +
-            tangentialComponent * et.y;
+            radialComponent * erFinal.y +
+            tangentialComponent * etFinal.y;
 
         finalDirection.z =
-            radialComponent * er.z +
-            tangentialComponent * et.z;
+            radialComponent * erFinal.z +
+            tangentialComponent * etFinal.z;
 
-        // ------------------------------------------------
-        // 8. SAMPLE DISTORTED BACKGROUND
-        // ------------------------------------------------
+        // =========================================
+        // 14. SAMPLE ENVIRONMENT
+        // =========================================
 
         pixel = sampleSky(finalDirection);
     }
 
-    // ------------------------------------------------
-    // 9. WRITE PIXEL TO OPENGL TEXTURE
-    // ------------------------------------------------
+    // =============================================
+    // 15. WRITE PIXEL
+    // =============================================
 
     surf2Dwrite(
         pixel,
         surface,
         x * sizeof(uchar4),
         y);
+
+   //end
+
 }
 
 // ==================================================
@@ -710,7 +799,7 @@ extern "C"
     void renderCUDA(
         cudaGraphicsResource *resource,
         int width,
-        int height)
+        int height,CameraParams camera)
     {
         CUDA_CHECK(cudaGraphicsMapResources(
             1,
@@ -744,7 +833,8 @@ extern "C"
         renderBlackHole<<<gridSize, blockSize>>>(
             surface,
             width,
-            height);
+            height,
+            camera);
 
         CUDA_CHECK(cudaGetLastError());
 

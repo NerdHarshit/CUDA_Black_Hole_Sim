@@ -3,9 +3,14 @@
 #include <sstream>
 #include <string>
 
+#include <algorithm>
+#include "Camera/Camera.h"
+#include "Cuda/CameraParams.cuh"
+
 #ifdef _WIN32
 #include <windows.h>
-extern "C" {
+extern "C"
+{
     __declspec(dllexport) unsigned long NvOptimusEnablement = 0x00000001;
 }
 #endif
@@ -27,7 +32,8 @@ extern "C" void registerTexture(
 extern "C" void renderCUDA(
     cudaGraphicsResource *resource,
     int width,
-    int height);
+    int height,
+    CameraParams camera);
 
 extern "C" void unregisterTexture(
     cudaGraphicsResource *resource);
@@ -152,6 +158,129 @@ GLuint createShaderProgram(
     return program;
 }
 
+// =============================================
+// CAMERA
+// =============================================
+
+Camera camera;
+
+float deltaTime = 0.0f;
+float lastFrame = 0.0f;
+
+float lastX = 640.0f;
+float lastY = 360.0f;
+
+bool firstMouse = true;
+bool mouseCaptured = true;
+
+void mouseCallback(
+    GLFWwindow *window,
+    double xpos,
+    double ypos)
+{
+    if (!mouseCaptured)
+        return;
+
+    if (firstMouse)
+    {
+        lastX = xpos;
+        lastY = ypos;
+
+        firstMouse = false;
+    }
+
+    float xOffset = xpos - lastX;
+    float yOffset = lastY - ypos;
+
+    lastX = xpos;
+    lastY = ypos;
+
+    camera.ProcessMouseMovement(
+        xOffset,
+        yOffset);
+}
+
+void mouseButtonCallback(
+    GLFWwindow *window,
+    int button,
+    int action,
+    int mods)
+{
+    if (button == GLFW_MOUSE_BUTTON_LEFT &&
+        action == GLFW_PRESS &&
+        !mouseCaptured)
+    {
+        mouseCaptured = true;
+
+        glfwSetInputMode(
+            window,
+            GLFW_CURSOR,
+            GLFW_CURSOR_DISABLED);
+
+        firstMouse = true;
+    }
+}
+
+void scrollCallback(
+    GLFWwindow *window,
+    double xOffset,
+    double yOffset)
+{
+    camera.ProcessMouseScroll(
+        static_cast<float>(yOffset));
+}
+
+void processInput(GLFWwindow *window)
+{
+    static bool escapePressed = false;
+
+    bool escapeDown =
+        glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS;
+
+    if (escapeDown && !escapePressed)
+    {
+        mouseCaptured = !mouseCaptured;
+
+        glfwSetInputMode(
+            window,
+            GLFW_CURSOR,
+            mouseCaptured
+                ? GLFW_CURSOR_DISABLED
+                : GLFW_CURSOR_NORMAL);
+
+        firstMouse = true;
+    }
+
+    escapePressed = escapeDown;
+
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+        camera.ProcessKeyboard(GLFW_KEY_W, deltaTime);
+
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+        camera.ProcessKeyboard(GLFW_KEY_S, deltaTime);
+
+    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+        camera.ProcessKeyboard(GLFW_KEY_A, deltaTime);
+
+    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+        camera.ProcessKeyboard(GLFW_KEY_D, deltaTime);
+
+    if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
+        camera.ProcessKeyboard(GLFW_KEY_SPACE, deltaTime);
+
+    if (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS)
+        camera.ProcessKeyboard(GLFW_KEY_LEFT_CONTROL, deltaTime);
+
+    static bool rPressed = false;
+
+    bool rDown = glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS;
+
+    if (rDown && !rPressed)
+        camera.Reset();
+
+    rPressed = rDown;
+}
+
 // --------------------------------------------------
 // MAIN
 // --------------------------------------------------
@@ -186,6 +315,25 @@ int main()
     }
 
     glfwMakeContextCurrent(window);
+
+    // =============================================
+    // CAMERA INPUT INITIALIZATION
+    // =============================================
+
+    glfwSetInputMode(
+        window,
+        GLFW_CURSOR,
+        GLFW_CURSOR_DISABLED);
+
+    glfwSetCursorPosCallback(
+        window,
+        mouseCallback);
+
+    glfwSetScrollCallback(
+        window,
+        scrollCallback);
+
+    glfwSetMouseButtonCallback(window, mouseButtonCallback);
 
     glfwSwapInterval(1);
 
@@ -364,6 +512,43 @@ int main()
 
     while (!glfwWindowShouldClose(window))
     {
+
+        float currentFrame = glfwGetTime();
+
+        deltaTime = currentFrame - lastFrame;
+
+        lastFrame = currentFrame;
+
+        processInput(window);
+
+        // =============================================
+        // CONVERT CAMERA TO CUDA PARAMETERS
+        // =============================================
+
+        CameraParams cameraParams;
+
+        cameraParams.position = make_float3(
+            camera.Position.x,
+            camera.Position.y,
+            camera.Position.z);
+
+        cameraParams.forward = make_float3(
+            camera.Front.x,
+            camera.Front.y,
+            camera.Front.z);
+
+        cameraParams.right = make_float3(
+            camera.Right.x,
+            camera.Right.y,
+            camera.Right.z);
+
+        cameraParams.up = make_float3(
+            camera.Up.x,
+            camera.Up.y,
+            camera.Up.z);
+
+        cameraParams.fov = camera.Fov;
+
         // ------------------------------------------
         // PASS 1: CUDA GENERATES THE IMAGE
         // ------------------------------------------
@@ -371,7 +556,8 @@ int main()
         renderCUDA(
             cudaResource,
             WIDTH,
-            HEIGHT);
+            HEIGHT,
+            cameraParams);
 
         // ------------------------------------------
         // PASS 2: OPENGL DISPLAYS THE IMAGE

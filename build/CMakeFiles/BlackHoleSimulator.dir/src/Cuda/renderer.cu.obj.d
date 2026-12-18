@@ -111,4 +111,5 @@ CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj : C:/Users/HARSHIT/De
     C:/Users/HARSHIT/Desktop/BlackHoleSimulator/build/vcpkg_installed/x64-windows/include/KHR/khrplatform.h \
     C:/PROGRA~1/NVIDIA~2/CUDA/v13.2/include/cuda_gl_interop.h \
     C:/Program\ Files\ (x86)/Windows\ Kits/10/include/10.0.26100.0/um/GL/gl.h \
+    C:/Users/HARSHIT/Desktop/BlackHoleSimulator/src/Cuda/CameraParams.cuh \
     C:/Program\ Files\ (x86)/Microsoft\ Visual\ Studio/2019/BuildTools/VC/Tools/MSVC/14.29.30133/include/cstdio
