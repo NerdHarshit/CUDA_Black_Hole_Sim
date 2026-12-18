@@ -118,6 +118,150 @@ BlackHoleSimulator\fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\build
 .PHONY : BlackHoleSimulator\fast
 
+external\imgui\backends\imgui_impl_glfw.obj: external\imgui\backends\imgui_impl_glfw.cpp.obj
+.PHONY : external\imgui\backends\imgui_impl_glfw.obj
+
+# target to build an object file
+external\imgui\backends\imgui_impl_glfw.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.obj
+.PHONY : external\imgui\backends\imgui_impl_glfw.cpp.obj
+
+external\imgui\backends\imgui_impl_glfw.i: external\imgui\backends\imgui_impl_glfw.cpp.i
+.PHONY : external\imgui\backends\imgui_impl_glfw.i
+
+# target to preprocess a source file
+external\imgui\backends\imgui_impl_glfw.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.i
+.PHONY : external\imgui\backends\imgui_impl_glfw.cpp.i
+
+external\imgui\backends\imgui_impl_glfw.s: external\imgui\backends\imgui_impl_glfw.cpp.s
+.PHONY : external\imgui\backends\imgui_impl_glfw.s
+
+# target to generate assembly for a file
+external\imgui\backends\imgui_impl_glfw.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.s
+.PHONY : external\imgui\backends\imgui_impl_glfw.cpp.s
+
+external\imgui\backends\imgui_impl_opengl3.obj: external\imgui\backends\imgui_impl_opengl3.cpp.obj
+.PHONY : external\imgui\backends\imgui_impl_opengl3.obj
+
+# target to build an object file
+external\imgui\backends\imgui_impl_opengl3.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.obj
+.PHONY : external\imgui\backends\imgui_impl_opengl3.cpp.obj
+
+external\imgui\backends\imgui_impl_opengl3.i: external\imgui\backends\imgui_impl_opengl3.cpp.i
+.PHONY : external\imgui\backends\imgui_impl_opengl3.i
+
+# target to preprocess a source file
+external\imgui\backends\imgui_impl_opengl3.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.i
+.PHONY : external\imgui\backends\imgui_impl_opengl3.cpp.i
+
+external\imgui\backends\imgui_impl_opengl3.s: external\imgui\backends\imgui_impl_opengl3.cpp.s
+.PHONY : external\imgui\backends\imgui_impl_opengl3.s
+
+# target to generate assembly for a file
+external\imgui\backends\imgui_impl_opengl3.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.s
+.PHONY : external\imgui\backends\imgui_impl_opengl3.cpp.s
+
+external\imgui\imgui.obj: external\imgui\imgui.cpp.obj
+.PHONY : external\imgui\imgui.obj
+
+# target to build an object file
+external\imgui\imgui.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.obj
+.PHONY : external\imgui\imgui.cpp.obj
+
+external\imgui\imgui.i: external\imgui\imgui.cpp.i
+.PHONY : external\imgui\imgui.i
+
+# target to preprocess a source file
+external\imgui\imgui.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.i
+.PHONY : external\imgui\imgui.cpp.i
+
+external\imgui\imgui.s: external\imgui\imgui.cpp.s
+.PHONY : external\imgui\imgui.s
+
+# target to generate assembly for a file
+external\imgui\imgui.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.s
+.PHONY : external\imgui\imgui.cpp.s
+
+external\imgui\imgui_draw.obj: external\imgui\imgui_draw.cpp.obj
+.PHONY : external\imgui\imgui_draw.obj
+
+# target to build an object file
+external\imgui\imgui_draw.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.obj
+.PHONY : external\imgui\imgui_draw.cpp.obj
+
+external\imgui\imgui_draw.i: external\imgui\imgui_draw.cpp.i
+.PHONY : external\imgui\imgui_draw.i
+
+# target to preprocess a source file
+external\imgui\imgui_draw.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.i
+.PHONY : external\imgui\imgui_draw.cpp.i
+
+external\imgui\imgui_draw.s: external\imgui\imgui_draw.cpp.s
+.PHONY : external\imgui\imgui_draw.s
+
+# target to generate assembly for a file
+external\imgui\imgui_draw.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.s
+.PHONY : external\imgui\imgui_draw.cpp.s
+
+external\imgui\imgui_tables.obj: external\imgui\imgui_tables.cpp.obj
+.PHONY : external\imgui\imgui_tables.obj
+
+# target to build an object file
+external\imgui\imgui_tables.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.obj
+.PHONY : external\imgui\imgui_tables.cpp.obj
+
+external\imgui\imgui_tables.i: external\imgui\imgui_tables.cpp.i
+.PHONY : external\imgui\imgui_tables.i
+
+# target to preprocess a source file
+external\imgui\imgui_tables.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.i
+.PHONY : external\imgui\imgui_tables.cpp.i
+
+external\imgui\imgui_tables.s: external\imgui\imgui_tables.cpp.s
+.PHONY : external\imgui\imgui_tables.s
+
+# target to generate assembly for a file
+external\imgui\imgui_tables.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.s
+.PHONY : external\imgui\imgui_tables.cpp.s
+
+external\imgui\imgui_widgets.obj: external\imgui\imgui_widgets.cpp.obj
+.PHONY : external\imgui\imgui_widgets.obj
+
+# target to build an object file
+external\imgui\imgui_widgets.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.obj
+.PHONY : external\imgui\imgui_widgets.cpp.obj
+
+external\imgui\imgui_widgets.i: external\imgui\imgui_widgets.cpp.i
+.PHONY : external\imgui\imgui_widgets.i
+
+# target to preprocess a source file
+external\imgui\imgui_widgets.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.i
+.PHONY : external\imgui\imgui_widgets.cpp.i
+
+external\imgui\imgui_widgets.s: external\imgui\imgui_widgets.cpp.s
+.PHONY : external\imgui\imgui_widgets.s
+
+# target to generate assembly for a file
+external\imgui\imgui_widgets.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.s
+.PHONY : external\imgui\imgui_widgets.cpp.s
+
 src\Camera\Camera.obj: src\Camera\Camera.cpp.obj
 .PHONY : src\Camera\Camera.obj
 
@@ -166,6 +310,30 @@ src\Cuda\renderer.cu.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.s
 .PHONY : src\Cuda\renderer.cu.s
 
+src\GPU\GPUInfo.obj: src\GPU\GPUInfo.cpp.obj
+.PHONY : src\GPU\GPUInfo.obj
+
+# target to build an object file
+src\GPU\GPUInfo.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.obj
+.PHONY : src\GPU\GPUInfo.cpp.obj
+
+src\GPU\GPUInfo.i: src\GPU\GPUInfo.cpp.i
+.PHONY : src\GPU\GPUInfo.i
+
+# target to preprocess a source file
+src\GPU\GPUInfo.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.i
+.PHONY : src\GPU\GPUInfo.cpp.i
+
+src\GPU\GPUInfo.s: src\GPU\GPUInfo.cpp.s
+.PHONY : src\GPU\GPUInfo.s
+
+# target to generate assembly for a file
+src\GPU\GPUInfo.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\BlackHoleSimulator.dir\build.make /nologo -$(MAKEFLAGS) CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.s
+.PHONY : src\GPU\GPUInfo.cpp.s
+
 src\main.obj: src\main.cpp.obj
 .PHONY : src\main.obj
 
@@ -199,12 +367,33 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... BlackHoleSimulator
+	@echo ... external/imgui/backends/imgui_impl_glfw.obj
+	@echo ... external/imgui/backends/imgui_impl_glfw.i
+	@echo ... external/imgui/backends/imgui_impl_glfw.s
+	@echo ... external/imgui/backends/imgui_impl_opengl3.obj
+	@echo ... external/imgui/backends/imgui_impl_opengl3.i
+	@echo ... external/imgui/backends/imgui_impl_opengl3.s
+	@echo ... external/imgui/imgui.obj
+	@echo ... external/imgui/imgui.i
+	@echo ... external/imgui/imgui.s
+	@echo ... external/imgui/imgui_draw.obj
+	@echo ... external/imgui/imgui_draw.i
+	@echo ... external/imgui/imgui_draw.s
+	@echo ... external/imgui/imgui_tables.obj
+	@echo ... external/imgui/imgui_tables.i
+	@echo ... external/imgui/imgui_tables.s
+	@echo ... external/imgui/imgui_widgets.obj
+	@echo ... external/imgui/imgui_widgets.i
+	@echo ... external/imgui/imgui_widgets.s
 	@echo ... src/Camera/Camera.obj
 	@echo ... src/Camera/Camera.i
 	@echo ... src/Camera/Camera.s
 	@echo ... src/Cuda/renderer.obj
 	@echo ... src/Cuda/renderer.i
 	@echo ... src/Cuda/renderer.s
+	@echo ... src/GPU/GPUInfo.obj
+	@echo ... src/GPU/GPUInfo.i
+	@echo ... src/GPU/GPUInfo.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

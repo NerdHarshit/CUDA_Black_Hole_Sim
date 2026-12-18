@@ -877,38 +877,66 @@ extern "C"
         }
     }
 
-    void checkGLInterop()
+    int checkGLInterop()
+{
+    unsigned int count = 0;
+
+    int devices[8];
+
+    cudaError_t err = cudaGLGetDevices(
+        &count,
+        devices,
+        8,
+        cudaGLDeviceListAll
+    );
+
+    if (err != cudaSuccess)
     {
-        unsigned int count = 0;
+        printf("cudaGLGetDevices failed: %s\n",
+               cudaGetErrorString(err));
 
-        int devices[8];
-
-        cudaError_t err = cudaGLGetDevices(
-            &count,
-            devices,
-            8,
-            cudaGLDeviceListAll);
-
-        if (err != cudaSuccess)
-        {
-            printf("cudaGLGetDevices failed: %s\n",
-                   cudaGetErrorString(err));
-
-            return;
-        }
-
-        printf("CUDA devices associated with OpenGL: %u\n",
-               count);
-
-        for (unsigned int i = 0; i < count; i++)
-        {
-            cudaDeviceProp prop;
-
-            cudaGetDeviceProperties(&prop, devices[i]);
-
-            printf("Interop Device: %s\n", prop.name);
-        }
+        return -1;
     }
+
+    printf("CUDA devices associated with OpenGL: %u\n",
+           count);
+
+    if (count == 0)
+    {
+        printf("No compatible CUDA device found!\n");
+        return -1;
+    }
+
+    // Select the first device associated with OpenGL
+
+    int selectedDevice = devices[0];
+
+    err = cudaSetDevice(selectedDevice);
+
+    if (err != cudaSuccess)
+    {
+        printf("CUDA device selection failed: %s\n",
+               cudaGetErrorString(err));
+
+        return -1;
+    }
+
+    cudaDeviceProp prop;
+
+    cudaGetDeviceProperties(
+        &prop,
+        selectedDevice
+    );
+
+    printf("\n========== RENDERING GPU ==========\n");
+
+    printf("CUDA Device ID: %d\n", selectedDevice);
+    printf("GPU Name: %s\n", prop.name);
+
+    printf("==================================\n");
+
+    return selectedDevice;
+}
 
     void runPhysicsValidation()
     {

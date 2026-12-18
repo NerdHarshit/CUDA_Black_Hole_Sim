@@ -7,6 +7,12 @@
 #include "Camera/Camera.h"
 #include "Cuda/CameraParams.cuh"
 
+#include "imgui.h"
+#include "imgui_impl_glfw.h"
+#include "imgui_impl_opengl3.h"
+
+#include "GPU/GPUInfo.h"
+
 #ifdef _WIN32
 #include <windows.h>
 extern "C"
@@ -40,7 +46,7 @@ extern "C" void unregisterTexture(
 
 extern "C" void printCUDADevice();
 
-extern "C" void checkGLInterop();
+extern "C" int checkGLInterop();
 
 extern "C" void runPhysicsValidation();
 
@@ -206,10 +212,14 @@ void mouseButtonCallback(
     int action,
     int mods)
 {
-    if (button == GLFW_MOUSE_BUTTON_LEFT &&
+    if (button == GLFW_MOUSE_BUTTON_RIGHT &&
         action == GLFW_PRESS &&
         !mouseCaptured)
     {
+        // Don't capture if ImGui needs the mouse
+        if (ImGui::GetIO().WantCaptureMouse)
+            return;
+
         mouseCaptured = true;
 
         glfwSetInputMode(
@@ -279,6 +289,128 @@ void processInput(GLFWwindow *window)
         camera.Reset();
 
     rPressed = rDown;
+}
+
+void renderControlPanel(const GPUStats &gpuStats,
+                        bool gpuMonitoringAvailable)
+{
+    ImGui::SetNextWindowPos(
+        ImVec2(10, 10),
+        ImGuiCond_FirstUseEver);
+
+    ImGui::SetNextWindowSize(
+        ImVec2(400, 550),
+        ImGuiCond_FirstUseEver);
+
+    ImGui::Begin("Black Hole Simulator");
+
+    // =====================================
+    // CAMERA CONTROLS
+    // =====================================
+
+    ImGui::Text("CAMERA CONTROLS");
+
+    ImGui::Separator();
+
+    ImGui::SliderFloat(
+        "Movement Speed",
+        &camera.MovementSpeed,
+        1.0f,
+        30.0f);
+
+    ImGui::SliderFloat(
+        "Field of View",
+        &camera.Fov,
+        20.0f,
+        90.0f);
+
+    if (ImGui::Button("Reset Camera"))
+    {
+        camera.Reset();
+    }
+
+    ImGui::Spacing();
+
+    // =====================================
+    // CAMERA INFORMATION
+    // =====================================
+
+    ImGui::Text("CAMERA INFORMATION");
+
+    ImGui::Separator();
+
+    ImGui::Text(
+        "X: %.2f",
+        camera.Position.x);
+
+    ImGui::Text(
+        "Y: %.2f",
+        camera.Position.y);
+
+    ImGui::Text(
+        "Z: %.2f",
+        camera.Position.z);
+
+    float distance = glm::length(camera.Position);
+
+    ImGui::Text(
+        "Distance: %.2f",
+        distance);
+
+    // =====================================
+    // GPU DIAGNOSTICS
+    // =====================================
+
+    ImGui::Spacing();
+
+    ImGui::Text("GPU DIAGNOSTICS");
+
+    ImGui::Separator();
+
+    if (gpuMonitoringAvailable && gpuStats.valid)
+    {
+        ImGui::Text(
+            "GPU: %s",
+            gpuStats.name.c_str());
+
+        ImGui::Spacing();
+
+        // GPU utilization
+
+        ImGui::Text(
+            "GPU Utilization: %u%%",
+            gpuStats.utilization);
+
+        ImGui::ProgressBar(
+            gpuStats.utilization / 100.0f,
+            ImVec2(-1, 0));
+
+        // VRAM usage
+
+        float usedMB =
+            gpuStats.memoryUsed / (1024.0f * 1024.0f);
+
+        float totalMB =
+            gpuStats.memoryTotal / (1024.0f * 1024.0f);
+
+        float vramRatio =
+            totalMB > 0.0f ? usedMB / totalMB : 0.0f;
+
+        ImGui::Text(
+            "VRAM: %.0f MB / %.0f MB",
+            usedMB,
+            totalMB);
+
+        ImGui::ProgressBar(
+            vramRatio,
+            ImVec2(-1, 0));
+    }
+    else
+    {
+        ImGui::Text("GPU monitoring unavailable");
+    }
+
+    ImGui::End();
 }
 
 // --------------------------------------------------
@@ -367,9 +499,37 @@ int main()
     std::cout << "OpenGL Vendor: "
               << glGetString(GL_VENDOR) << std::endl;
 
-    checkGLInterop();
+    int renderingDevice = checkGLInterop();
+    if (renderingDevice < 0)
+    {
+        std::cerr << "Failed to select rendering GPU!\n";
+        return -1;
+    }
+
+    GPUStats gpuStats{};
+
+    bool gpuMonitoringAvailable =
+        initializeGPUInfo(renderingDevice, gpuStats);
 
     runPhysicsValidation();
+
+    // =============================================
+    // IMGUI INITIALIZATION
+    // =============================================
+
+    IMGUI_CHECKVERSION();
+
+    ImGui::CreateContext();
+
+    ImGuiIO &io = ImGui::GetIO();
+
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+
+    ImGui::StyleColorsDark();
+
+    ImGui_ImplGlfw_InitForOpenGL(window, true);
+
+    ImGui_ImplOpenGL3_Init("#version 330");
 
     // ==============================================
     // 3. CREATE SHADER PROGRAM
@@ -519,6 +679,24 @@ int main()
 
         lastFrame = currentFrame;
 
+        // =============================================
+        // UPDATE GPU STATISTICS
+        // =============================================
+
+        static double lastGPUUpdate = 0.0;
+
+        double now = glfwGetTime();
+
+        if (now - lastGPUUpdate >= 0.5)
+        {
+            if (gpuMonitoringAvailable)
+            {
+                updateGPUStats(gpuStats);
+            }
+
+            lastGPUUpdate = now;
+        }
+
         processInput(window);
 
         // =============================================
@@ -579,6 +757,24 @@ int main()
 
         glDrawArrays(GL_TRIANGLES, 0, 6);
 
+        // =============================================
+        // IMGUI RENDERING
+        // =============================================
+
+        ImGui_ImplOpenGL3_NewFrame();
+
+        ImGui_ImplGlfw_NewFrame();
+
+        ImGui::NewFrame();
+
+        renderControlPanel( gpuStats,
+    gpuMonitoringAvailable);
+
+        ImGui::Render();
+
+        ImGui_ImplOpenGL3_RenderDrawData(
+            ImGui::GetDrawData());
+
         // ------------------------------------------
         // SWAP BUFFERS
         // ------------------------------------------
@@ -591,6 +787,14 @@ int main()
     // ==============================================
     // 9. CLEANUP
     // ==============================================
+
+    shutdownGPUInfo();
+
+    ImGui_ImplOpenGL3_Shutdown();
+
+    ImGui_ImplGlfw_Shutdown();
+
+    ImGui::DestroyContext();
 
     unregisterTexture(cudaResource);
 

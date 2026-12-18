@@ -112,11 +112,158 @@ CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.s: cmake_force
  /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /FoNUL /FAs /FaCMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.s /c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\src\Camera\Camera.cpp
 <<
 
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\flags.make
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.obj: ..\external\imgui\imgui.cpp
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui.cpp.obj"
+	$(CMAKE_COMMAND) -E cmake_cl_compile_depends --dep-file=CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.obj.d --working-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build --filter-prefix="Note: including file: " -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /showIncludes /FoCMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.obj /FdCMakeFiles\BlackHoleSimulator.dir\ /FS -c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui.cpp.i"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe > CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.i @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui.cpp.s"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /FoNUL /FAs /FaCMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.s /c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\flags.make
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.obj: ..\external\imgui\imgui_draw.cpp
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui_draw.cpp.obj"
+	$(CMAKE_COMMAND) -E cmake_cl_compile_depends --dep-file=CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.obj.d --working-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build --filter-prefix="Note: including file: " -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /showIncludes /FoCMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.obj /FdCMakeFiles\BlackHoleSimulator.dir\ /FS -c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui_draw.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui_draw.cpp.i"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe > CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.i @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui_draw.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui_draw.cpp.s"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /FoNUL /FAs /FaCMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.s /c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui_draw.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\flags.make
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.obj: ..\external\imgui\imgui_tables.cpp
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui_tables.cpp.obj"
+	$(CMAKE_COMMAND) -E cmake_cl_compile_depends --dep-file=CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.obj.d --working-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build --filter-prefix="Note: including file: " -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /showIncludes /FoCMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.obj /FdCMakeFiles\BlackHoleSimulator.dir\ /FS -c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui_tables.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui_tables.cpp.i"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe > CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.i @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui_tables.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui_tables.cpp.s"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /FoNUL /FAs /FaCMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.s /c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui_tables.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\flags.make
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.obj: ..\external\imgui\imgui_widgets.cpp
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui_widgets.cpp.obj"
+	$(CMAKE_COMMAND) -E cmake_cl_compile_depends --dep-file=CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.obj.d --working-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build --filter-prefix="Note: including file: " -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /showIncludes /FoCMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.obj /FdCMakeFiles\BlackHoleSimulator.dir\ /FS -c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui_widgets.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui_widgets.cpp.i"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe > CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.i @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui_widgets.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/BlackHoleSimulator.dir/external/imgui/imgui_widgets.cpp.s"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /FoNUL /FAs /FaCMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.s /c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\imgui_widgets.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\flags.make
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.obj: ..\external\imgui\backends\imgui_impl_glfw.cpp
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/BlackHoleSimulator.dir/external/imgui/backends/imgui_impl_glfw.cpp.obj"
+	$(CMAKE_COMMAND) -E cmake_cl_compile_depends --dep-file=CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.obj.d --working-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build --filter-prefix="Note: including file: " -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /showIncludes /FoCMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.obj /FdCMakeFiles\BlackHoleSimulator.dir\ /FS -c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\backends\imgui_impl_glfw.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/BlackHoleSimulator.dir/external/imgui/backends/imgui_impl_glfw.cpp.i"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe > CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.i @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\backends\imgui_impl_glfw.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/BlackHoleSimulator.dir/external/imgui/backends/imgui_impl_glfw.cpp.s"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /FoNUL /FAs /FaCMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.s /c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\backends\imgui_impl_glfw.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\flags.make
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.obj: ..\external\imgui\backends\imgui_impl_opengl3.cpp
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/BlackHoleSimulator.dir/external/imgui/backends/imgui_impl_opengl3.cpp.obj"
+	$(CMAKE_COMMAND) -E cmake_cl_compile_depends --dep-file=CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.obj.d --working-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build --filter-prefix="Note: including file: " -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /showIncludes /FoCMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.obj /FdCMakeFiles\BlackHoleSimulator.dir\ /FS -c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\backends\imgui_impl_opengl3.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/BlackHoleSimulator.dir/external/imgui/backends/imgui_impl_opengl3.cpp.i"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe > CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.i @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\backends\imgui_impl_opengl3.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/BlackHoleSimulator.dir/external/imgui/backends/imgui_impl_opengl3.cpp.s"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /FoNUL /FAs /FaCMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.s /c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\backends\imgui_impl_opengl3.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\flags.make
+CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.obj: ..\src\GPU\GPUInfo.cpp
+CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.obj: CMakeFiles\BlackHoleSimulator.dir\compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/BlackHoleSimulator.dir/src/GPU/GPUInfo.cpp.obj"
+	$(CMAKE_COMMAND) -E cmake_cl_compile_depends --dep-file=CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.obj.d --working-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build --filter-prefix="Note: including file: " -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /showIncludes /FoCMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.obj /FdCMakeFiles\BlackHoleSimulator.dir\ /FS -c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\src\GPU\GPUInfo.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/BlackHoleSimulator.dir/src/GPU/GPUInfo.cpp.i"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe > CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.i @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\HARSHIT\Desktop\BlackHoleSimulator\src\GPU\GPUInfo.cpp
+<<
+
+CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/BlackHoleSimulator.dir/src/GPU/GPUInfo.cpp.s"
+	C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\cl.exe @<<
+ /nologo /TP $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) /FoNUL /FAs /FaCMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.s /c C:\Users\HARSHIT\Desktop\BlackHoleSimulator\src\GPU\GPUInfo.cpp
+<<
+
 # Object files for target BlackHoleSimulator
 BlackHoleSimulator_OBJECTS = \
 "CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj" \
 "CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj" \
-"CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj"
+"CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.obj"
 
 # External object files for target BlackHoleSimulator
 BlackHoleSimulator_EXTERNAL_OBJECTS =
@@ -124,13 +271,22 @@ BlackHoleSimulator_EXTERNAL_OBJECTS =
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj
+CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.obj
+CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.obj
+CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.obj
+CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.obj
+CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.obj
+CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.obj
+CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.obj
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: CMakeFiles\BlackHoleSimulator.dir\build.make
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: vcpkg_installed\x64-windows\debug\lib\glfw3dll.lib
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: vcpkg_installed\x64-windows\debug\lib\glm.lib
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: vcpkg_installed\x64-windows\debug\lib\glad.lib
+CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\nvml.lib"
+CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\nvml.lib"
 CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj: "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\cudart.lib"
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CUDA device code CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj"
-	C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\bin\nvcc.exe -forward-unknown-to-host-compiler -D_WINDOWS -Xcompiler=" /EHsc" -Xcompiler="-Zi -Ob0 -Od /RTC1" --generate-code=arch=compute_89,code=[compute_89,sm_89] -Xcompiler=-MDd -Wno-deprecated-gpu-targets -shared -dlink $(BlackHoleSimulator_OBJECTS) $(BlackHoleSimulator_EXTERNAL_OBJECTS) -o CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj   -LIBPATH:C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\lib\x64  vcpkg_installed\x64-windows\debug\lib\glm.lib vcpkg_installed\x64-windows\debug\lib\glad.lib opengl32.lib "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\cudart.lib" cudadevrt.lib cudart.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib  -Xcompiler=-FdC:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles\BlackHoleSimulator.dir\,-FS
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CUDA device code CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj"
+	C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\bin\nvcc.exe -forward-unknown-to-host-compiler -D_WINDOWS -Xcompiler=" /EHsc" -Xcompiler="-Zi -Ob0 -Od /RTC1" --generate-code=arch=compute_89,code=[compute_89,sm_89] -Xcompiler=-MDd -Wno-deprecated-gpu-targets -shared -dlink $(BlackHoleSimulator_OBJECTS) $(BlackHoleSimulator_EXTERNAL_OBJECTS) -o CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj   -LIBPATH:C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\lib\x64  vcpkg_installed\x64-windows\debug\lib\glm.lib vcpkg_installed\x64-windows\debug\lib\glad.lib opengl32.lib "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\nvml.lib" "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\cudart.lib" cudadevrt.lib cudart.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib  -Xcompiler=-FdC:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles\BlackHoleSimulator.dir\,-FS
 
 # Rule to build all files generated by this target.
 CMakeFiles\BlackHoleSimulator.dir\build: CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj
@@ -140,7 +296,14 @@ CMakeFiles\BlackHoleSimulator.dir\build: CMakeFiles\BlackHoleSimulator.dir\cmake
 BlackHoleSimulator_OBJECTS = \
 "CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj" \
 "CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj" \
-"CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj"
+"CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.obj" \
+"CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.obj"
 
 # External object files for target BlackHoleSimulator
 BlackHoleSimulator_EXTERNAL_OBJECTS =
@@ -148,16 +311,25 @@ BlackHoleSimulator_EXTERNAL_OBJECTS =
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\src\main.cpp.obj
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\src\Cuda\renderer.cu.obj
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\src\Camera\Camera.cpp.obj
+BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui.cpp.obj
+BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_draw.cpp.obj
+BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_tables.cpp.obj
+BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\external\imgui\imgui_widgets.cpp.obj
+BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_glfw.cpp.obj
+BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\external\imgui\backends\imgui_impl_opengl3.cpp.obj
+BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\src\GPU\GPUInfo.cpp.obj
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\build.make
 BlackHoleSimulator.exe: vcpkg_installed\x64-windows\debug\lib\glfw3dll.lib
 BlackHoleSimulator.exe: vcpkg_installed\x64-windows\debug\lib\glm.lib
 BlackHoleSimulator.exe: vcpkg_installed\x64-windows\debug\lib\glad.lib
+BlackHoleSimulator.exe: "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\nvml.lib"
+BlackHoleSimulator.exe: "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\nvml.lib"
 BlackHoleSimulator.exe: "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\cudart.lib"
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj
 BlackHoleSimulator.exe: CMakeFiles\BlackHoleSimulator.dir\objects1.rsp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable BlackHoleSimulator.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX executable BlackHoleSimulator.exe"
 	"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E vs_link_exe --intdir=CMakeFiles\BlackHoleSimulator.dir --rc=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\rc.exe --mt=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\mt.exe --manifests -- C:\PROGRA~2\MICROS~2\2019\BUILDT~1\VC\Tools\MSVC\1429~1.301\bin\Hostx64\x64\link.exe /nologo @CMakeFiles\BlackHoleSimulator.dir\objects1.rsp CMakeFiles\BlackHoleSimulator.dir\cmake_device_link.obj @<<
- /out:BlackHoleSimulator.exe /implib:BlackHoleSimulator.lib /pdb:C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\BlackHoleSimulator.pdb /version:0.0 /machine:x64 /debug /INCREMENTAL /subsystem:console   -LIBPATH:C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\lib\x64  vcpkg_installed\x64-windows\debug\lib\glfw3dll.lib vcpkg_installed\x64-windows\debug\lib\glm.lib vcpkg_installed\x64-windows\debug\lib\glad.lib opengl32.lib "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\cudart.lib" cudadevrt.lib cudart.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib 
+ /out:BlackHoleSimulator.exe /implib:BlackHoleSimulator.lib /pdb:C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\BlackHoleSimulator.pdb /version:0.0 /machine:x64 /debug /INCREMENTAL /subsystem:console   -LIBPATH:C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\lib\x64  vcpkg_installed\x64-windows\debug\lib\glfw3dll.lib vcpkg_installed\x64-windows\debug\lib\glm.lib vcpkg_installed\x64-windows\debug\lib\glad.lib opengl32.lib "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\nvml.lib" "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\nvml.lib" "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\lib\x64\cudart.lib" cudadevrt.lib cudart.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib 
 <<
 	C:\VCPKG\vcpkg\vcpkg.exe z-applocal --target-binary=C:/Users/HARSHIT/Desktop/BlackHoleSimulator/build/BlackHoleSimulator.exe --installed-bin-dir=C:/Users/HARSHIT/Desktop/BlackHoleSimulator/build/vcpkg_installed/x64-windows/debug/bin
 

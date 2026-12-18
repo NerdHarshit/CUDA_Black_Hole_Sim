@@ -5,13 +5,13 @@
 # compile CXX with C:/Program Files (x86)/Microsoft Visual Studio/2019/BuildTools/VC/Tools/MSVC/14.29.30133/bin/Hostx64/x64/cl.exe
 CUDA_DEFINES = -DGLFW_DLL
 
-CUDA_INCLUDES = -isystem=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\vcpkg_installed\x64-windows\include -isystem=C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\include
+CUDA_INCLUDES = -IC:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui -IC:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\backends -isystem=C:\PROGRA~1\NVIDIA~2\CUDA\v13.2\include -isystem=C:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\vcpkg_installed\x64-windows\include
 
 CUDA_FLAGS = -D_WINDOWS -Xcompiler=" /EHsc" -Xcompiler="-Zi -Ob0 -Od /RTC1" --generate-code=arch=compute_89,code=[compute_89,sm_89] -Xcompiler=-MDd -std=c++17
 
 CXX_DEFINES = -DGLFW_DLL
 
-CXX_INCLUDES = -IC:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\vcpkg_installed\x64-windows\include -IC:\PROGRA~1\NVIDIA~2\CUDA\v13.2\include
+CXX_INCLUDES = -IC:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui -IC:\Users\HARSHIT\Desktop\BlackHoleSimulator\external\imgui\backends -IC:\PROGRA~1\NVIDIA~2\CUDA\v13.2\include -IC:\Users\HARSHIT\Desktop\BlackHoleSimulator\build\vcpkg_installed\x64-windows\include
 
 CXX_FLAGS = /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -MDd -std:c++17
 

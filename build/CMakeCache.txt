@@ -361,6 +361,12 @@ CUDA_nvml_LIBRARY:FILEPATH=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v1
 //Path to a library.
 CUDA_nvrtc_LIBRARY:FILEPATH=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.2/lib/x64/nvrtc.lib
 
+//Path to a file.
+NVML_INCLUDE_DIR:PATH=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.2/include
+
+//Path to a library.
+NVML_LIBRARY:FILEPATH=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.2/lib/x64/nvml.lib
+
 //OpenGL library for win32
 OPENGL_gl_LIBRARY:STRING=opengl32
 
