@@ -38,6 +38,14 @@
 #define PI 3.14159265359f
 
 // ==================================================
+// ACCRETION DISK PARAMETERS
+// ==================================================
+
+#define DISK_INNER_RADIUS 3.0f
+#define DISK_OUTER_RADIUS 12.0f
+#define DISK_THICKNESS 0.15f
+
+// ==================================================
 // ORBIT EQUATION
 // ==================================================
 
@@ -307,14 +315,141 @@ __device__ uchar4 sampleSky(float3 direction)
 }
 
 // ==================================================
+// ACCRETION DISK EMISSION MODEL
+// ==================================================
+
+__device__ float3 mixColor(float3 a, float3 b, float t)
+{
+    return make_float3(
+        a.x + (b.x - a.x) * t,
+        a.y + (b.y - a.y) * t,
+        a.z + (b.z - a.z) * t);
+}
+
+__device__ uchar4 sampleAccretionDisk(float radius)
+{
+    // =============================================
+    // 1. NORMALIZED RADIAL POSITION
+    // =============================================
+
+    float inner = DISK_INNER_RADIUS;
+    float outer = DISK_OUTER_RADIUS;
+
+    float x = inner / radius;
+
+    // =============================================
+    // 2. APPROXIMATE THIN-DISK TEMPERATURE PROFILE
+    // =============================================
+
+    float flux =
+        x * x * x * (1.0f - sqrtf(x));
+
+    // Maximum temperature occurs at r = 49/36 * inner.
+
+    float peakX = 36.0f / 49.0f;
+
+    float peakFlux =
+        peakX * peakX * peakX *
+        (1.0f - sqrtf(peakX));
+
+    float temperature = powf(
+        fmaxf(flux / peakFlux, 0.0f),
+        0.25f);
+
+    temperature = fminf(temperature, 1.0f);
+
+    // =============================================
+    // 3. TEMPERATURE-BASED COLOUR MAPPING
+    // =============================================
+
+    float3 darkRed = make_float3(
+        168.0f, 21.0f, 2.0f);
+
+    float3 orange = make_float3(
+        210.0f, 69.0f, 2.0f);
+
+    float3 gold = make_float3(
+        250.0f, 135.0f, 10.0f);
+
+    float3 hotWhite = make_float3(
+        255.0f, 231.0f, 140.0f);
+
+    float3 color;
+
+    if (temperature < 0.45f)
+    {
+        float t = temperature / 0.45f;
+
+        color = mixColor(darkRed, orange, t);
+    }
+    else if (temperature < 0.80f)
+    {
+        float t = (temperature - 0.45f) / 0.35f;
+
+        color = mixColor(orange, gold, t);
+    }
+    else
+    {
+        float t = (temperature - 0.80f) / 0.20f;
+
+        color = mixColor(gold, hotWhite, t);
+    }
+
+    // =============================================
+    // 4. EMISSION INTENSITY
+    // =============================================
+
+    float brightness =
+        0.40f + 0.60f * powf(temperature, 0.7f);
+
+    // =============================================
+    // 5. RADIAL EDGE FADING
+    // =============================================
+
+    float innerFade = smoothStep(
+        inner,
+        inner * 1.08f,
+        radius);
+
+    float outerFade = 1.0f - smoothStep(
+                                 outer * 0.88f,
+                                 outer,
+                                 radius);
+
+    // Preserve a minimum amount of warm emission.
+    float edgeFade =
+        0.30f + 0.70f * innerFade * outerFade;
+
+    brightness *= edgeFade;
+
+    // =============================================
+    // 6. FINAL COLOUR
+    // =============================================
+
+    color.x *= brightness;
+    color.y *= brightness;
+    color.z *= brightness;
+
+    return make_uchar4(
+        (unsigned char)fminf(color.x, 255.0f),
+        (unsigned char)fminf(color.y, 255.0f),
+        (unsigned char)fminf(color.z, 255.0f),
+        255);
+}
+
+// ==================================================
 // TRACE A SINGLE PHOTON
 // ==================================================
 __device__ RayResult tracePhoton(
     float nr,
     float nt,
     float cameraRadius,
+    float3 er,
+    float3 et,
     float &finalPsi,
-    float &finalU)
+    float &finalU,
+    bool &diskHit,
+    float &diskRadius)
 {
     float D = cameraRadius;
 
@@ -330,17 +465,21 @@ __device__ RayResult tracePhoton(
 
     float psi = 0.0f;
 
+    diskHit = false;
+    diskRadius = 0.0f;
+
+    float previousZ =
+        (er.z * cosf(psi) + et.z * sinf(psi)) / state.u;
+
     for (int i = 0; i < MAX_STEPS; i++)
     {
-        // Adaptive angular step.
-
         float h = fminf(
             MAX_DPSI,
             MAX_DU / (fabsf(state.v) + 0.05f));
 
-        OrbitState next = rk4Step(state, h);
+        OrbitState previous = state;
 
-        // Numerical validity.
+        OrbitState next = rk4Step(state, h);
 
         if (!isfinite(next.u) ||
             !isfinite(next.v))
@@ -348,18 +487,75 @@ __device__ RayResult tracePhoton(
             return RAY_INVALID;
         }
 
+        float nextPsi = psi + h;
+
+        // =====================================
+        // ACCRETION DISK INTERSECTION
+        // =====================================
+
+        float nextZ =
+            (er.z * cosf(nextPsi) +
+             et.z * sinf(nextPsi)) /
+            next.u;
+
+        if (!diskHit &&
+            previousZ * nextZ <= 0.0f &&
+            previousZ != nextZ)
+        {
+            float alpha =
+                previousZ / (previousZ - nextZ);
+
+            float hitU =
+                previous.u +
+                alpha * (next.u - previous.u);
+
+            float hitPsi =
+                psi + alpha * h;
+
+            if (hitU > 0.0f)
+            {
+                float hitR = 1.0f / hitU;
+
+                float cosHit = cosf(hitPsi);
+                float sinHit = sinf(hitPsi);
+
+                float hitX =
+                    hitR *
+                    (er.x * cosHit + et.x * sinHit);
+
+                float hitY =
+                    hitR *
+                    (er.y * cosHit + et.y * sinHit);
+
+                float cylindricalRadius =
+                    sqrtf(hitX * hitX + hitY * hitY);
+
+                if (cylindricalRadius >= DISK_INNER_RADIUS &&
+                    cylindricalRadius <= DISK_OUTER_RADIUS)
+                {
+                    diskHit = true;
+                    diskRadius = cylindricalRadius;
+                }
+            }
+        }
+
+        previousZ = nextZ;
+
         state = next;
+        psi = nextPsi;
 
-        psi += h;
-
-        // Event horizon.
+        // =====================================
+        // EVENT HORIZON
+        // =====================================
 
         if (state.u >= 1.0f / RS)
         {
             return RAY_CAPTURED;
         }
 
-        // Escape into distant background.
+        // =====================================
+        // ESCAPE
+        // =====================================
 
         if (state.u <= 1.0f / ESCAPE_RADIUS &&
             state.v < 0.0f)
@@ -427,12 +623,21 @@ __global__ void physicsValidationKernel(
     float psi = 0.0f;
     float u = 0.0f;
 
+    float3 testEr = make_float3(0, 0, 1);
+    float3 testEt = make_float3(1, 0, 0);
+
+    bool diskHit = false;
+    float diskRadius = 0.0f;
+
     RayResult captureResult = tracePhoton(
         nrCapture,
         ntCapture,
         CAMERA_DISTANCE,
+        testEr, testEt,
         psi,
-        u);
+        u,
+        diskHit,
+        diskRadius);
 
     results->captureResult = (int)captureResult;
 
@@ -457,8 +662,11 @@ __global__ void physicsValidationKernel(
         nrEscape,
         ntEscape,
         CAMERA_DISTANCE,
+        testEr, testEt,
         psi,
-        u);
+        u,
+        diskHit,
+        diskRadius);
 
     results->escapeResult = (int)escapeResult;
 
@@ -486,8 +694,11 @@ __global__ void physicsValidationKernel(
             nr,
             nt,
             CAMERA_DISTANCE,
+            testEr, testEt,
             testPsi,
-            testU);
+            testU,
+            diskHit,
+            diskRadius);
 
         if (result == RAY_CAPTURED)
             low = mid;
@@ -655,20 +866,32 @@ __global__ void renderBlackHole(
     float finalPsi = 0.0f;
     float finalU = 0.0f;
 
+    bool diskHit = false;
+    float diskRadius = 0.0f;
+
     RayResult result = tracePhoton(
         nr,
         nt,
         cameraRadius,
+        er, et,
         finalPsi,
-        finalU);
+        finalU,
+        diskHit,
+        diskRadius);
 
     uchar4 pixel;
 
     // =============================================
-    // 10. CAPTURED PHOTON
+    // 10. accreation disk and ray classification
+    // disk emission takes priority . photon can intersect disk b4 eventually falling into blackhole or escaping
     // =============================================
 
-    if (result == RAY_CAPTURED)
+    if (diskHit)
+    {
+        pixel = sampleAccretionDisk(diskRadius);
+    }
+
+    else if (result == RAY_CAPTURED)
     {
         pixel = make_uchar4(0, 0, 0, 255);
     }
@@ -772,8 +995,7 @@ __global__ void renderBlackHole(
         x * sizeof(uchar4),
         y);
 
-   //end
-
+    // end
 }
 
 // ==================================================
@@ -799,7 +1021,7 @@ extern "C"
     void renderCUDA(
         cudaGraphicsResource *resource,
         int width,
-        int height,CameraParams camera)
+        int height, CameraParams camera)
     {
         CUDA_CHECK(cudaGraphicsMapResources(
             1,
@@ -878,65 +1100,63 @@ extern "C"
     }
 
     int checkGLInterop()
-{
-    unsigned int count = 0;
-
-    int devices[8];
-
-    cudaError_t err = cudaGLGetDevices(
-        &count,
-        devices,
-        8,
-        cudaGLDeviceListAll
-    );
-
-    if (err != cudaSuccess)
     {
-        printf("cudaGLGetDevices failed: %s\n",
-               cudaGetErrorString(err));
+        unsigned int count = 0;
 
-        return -1;
+        int devices[8];
+
+        cudaError_t err = cudaGLGetDevices(
+            &count,
+            devices,
+            8,
+            cudaGLDeviceListAll);
+
+        if (err != cudaSuccess)
+        {
+            printf("cudaGLGetDevices failed: %s\n",
+                   cudaGetErrorString(err));
+
+            return -1;
+        }
+
+        printf("CUDA devices associated with OpenGL: %u\n",
+               count);
+
+        if (count == 0)
+        {
+            printf("No compatible CUDA device found!\n");
+            return -1;
+        }
+
+        // Select the first device associated with OpenGL
+
+        int selectedDevice = devices[0];
+
+        err = cudaSetDevice(selectedDevice);
+
+        if (err != cudaSuccess)
+        {
+            printf("CUDA device selection failed: %s\n",
+                   cudaGetErrorString(err));
+
+            return -1;
+        }
+
+        cudaDeviceProp prop;
+
+        cudaGetDeviceProperties(
+            &prop,
+            selectedDevice);
+
+        printf("\n========== RENDERING GPU ==========\n");
+
+        printf("CUDA Device ID: %d\n", selectedDevice);
+        printf("GPU Name: %s\n", prop.name);
+
+        printf("==================================\n");
+
+        return selectedDevice;
     }
-
-    printf("CUDA devices associated with OpenGL: %u\n",
-           count);
-
-    if (count == 0)
-    {
-        printf("No compatible CUDA device found!\n");
-        return -1;
-    }
-
-    // Select the first device associated with OpenGL
-
-    int selectedDevice = devices[0];
-
-    err = cudaSetDevice(selectedDevice);
-
-    if (err != cudaSuccess)
-    {
-        printf("CUDA device selection failed: %s\n",
-               cudaGetErrorString(err));
-
-        return -1;
-    }
-
-    cudaDeviceProp prop;
-
-    cudaGetDeviceProperties(
-        &prop,
-        selectedDevice
-    );
-
-    printf("\n========== RENDERING GPU ==========\n");
-
-    printf("CUDA Device ID: %d\n", selectedDevice);
-    printf("GPU Name: %s\n", prop.name);
-
-    printf("==================================\n");
-
-    return selectedDevice;
-}
 
     void runPhysicsValidation()
     {
